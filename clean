@@ -1,0 +1,14 @@
+#!/bin/bash
+
+export CBS_BASE=$(cd $(dirname "$0"); pwd)
+
+echo "Base: $CBS_BASE"
+
+# Clean old logs, builds and installs
+echo "Removing $CBS_BASE/Log and $CBS_BASE/Build"
+rm -rf $CBS_BASE/Log $CBS_BASE/Build
+for v in $CBS_BASE/Variants/*; do
+  echo "Removing installs for `basename $v`"
+  rm -rf $CBS_BASE/`basename $v`
+done
+

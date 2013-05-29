@@ -1,0 +1,28 @@
+#!/bin/bash
+
+export CBS_BASE=$(cd $(dirname "$0"); pwd)
+
+echo "Base: $CBS_BASE"
+
+$CBS_BASE/clean
+
+# Packages in dependency order
+builds="bzip2 expat freetype fontconfig ffmpeg"
+builds="$builds boost openssl openjpeg sndfile jpeg zlib png tiff imagemagick ssh"
+builds="$builds ffi iconv gettext glib sigc++ glibmm xml2 xml++ cxml dcp atk gdk-pixbuf pixman cairo pango wxwidgets"
+
+echo "Building: $builds"
+
+errors=0
+for s in $builds; do
+  echo "  Build: $s"
+  $CBS_BASE/build_one $s
+  error=`expr $errors + $?`
+done
+
+if [ "$errors" == "0" ]; then
+  echo "OK."
+else
+  echo "$errors errors."
+fi
+

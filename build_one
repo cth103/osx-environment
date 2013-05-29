@@ -1,0 +1,60 @@
+#!/bin/bash
+
+export CBS_BASE=$(cd $(dirname "$0"); pwd)
+
+if [ -e $CBS_BASE/config.sh ]; then
+  . $CBS_BASE/config.sh
+else
+  echo "config.sh not found."
+  exit 1
+fi
+
+if [ "$CBS_PARALLEL" == "" ]; then
+  echo "    (\$CBS_PARALLEL not set; add export CBS_PARALLEL=\"-j4\" or similar to config.sh to do parallel builds)"
+fi
+
+# $1 must be package name
+if [ "$1" == "" ]; then
+  echo "Syntax: $0 <package> [variant]"
+  exit 1
+fi
+
+PACKAGE=$1
+shift;
+VARIANT=$1
+
+export CBS_ARCHIVES=$CBS_BASE/Archives
+export CBS_PATCHES=$CBS_BASE/Patches
+export CBS_REPOS=$CBS_BASE/Repos
+
+errors=0
+
+for v in $CBS_BASE/Variants/*; do
+
+  export CBS_VARIANT=`basename $v`
+  if [ "$VARIANT" == "" -o "$VARIANT" == "$CBS_VARIANT" ]; then
+
+    export CBS_ROOT=$CBS_BASE/$CBS_VARIANT
+    export CBS_BUILD=$CBS_BASE/Build/$CBS_VARIANT
+    export PKG_CONFIG_LIBDIR=$CBS_ROOT/lib/pkgconfig
+
+    # Setup variant-dependent stuff
+    source $CBS_BASE/Variants/$CBS_VARIANT
+    source $CBS_BASE/tools.sh
+    export PATH=$CBS_PATH:$CBS_EXTRA_PATH:$PATH
+    # Ensure required directories exist
+    mkdir -p $CBS_ROOT $CBS_BUILD $CBS_BASE/Log/$CBS_VARIANT
+
+    cd $CBS_BUILD
+    echo -n "    $PACKAGE for $CBS_VARIANT... "
+    bash $CBS_BASE/Scripts/$PACKAGE.sh > $CBS_BASE/Log/$CBS_VARIANT/$PACKAGE.log 2>&1
+    if [ "$?" != "0" ]; then
+      echo "Error"
+      errors=`expr $errors + 1`
+    else
+      echo "OK"
+    fi
+  fi
+done
+
+exit $errors

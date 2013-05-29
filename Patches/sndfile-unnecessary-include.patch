@@ -1,0 +1,10 @@
+--- programs/sndfile-play.orig	2013-05-29 00:37:40.000000000 +0100
++++ programs/sndfile-play.c	2013-05-29 00:37:52.000000000 +0100
+@@ -58,7 +58,6 @@
+ 	#include 	<sys/soundcard.h>
+ 
+ #elif (defined (__MACH__) && defined (__APPLE__))
+-	#include <Carbon.h>
+ 	#include <CoreAudio/AudioHardware.h>
+ 
+ #elif defined (HAVE_SNDIO_H)
