@@ -39,8 +39,8 @@ for v in $CBS_BASE/Variants/*; do
     export PKG_CONFIG_LIBDIR=$CBS_ROOT/lib/pkgconfig
 
     # Setup variant-dependent stuff
-    source $CBS_BASE/Variants/$CBS_VARIANT
     source $CBS_BASE/tools.sh
+    source $CBS_BASE/Variants/$CBS_VARIANT
     export PATH=$CBS_PATH:$CBS_EXTRA_PATH:$PATH
     # Ensure required directories exist
     mkdir -p $CBS_ROOT $CBS_BUILD $CBS_BASE/Log/$CBS_VARIANT
