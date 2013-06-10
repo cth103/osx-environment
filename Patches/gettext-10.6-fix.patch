@@ -1,0 +1,11 @@
+--- gettext-tools/gnulib-lib/stpncpy.c.orig	2013-06-10 10:12:27.000000000 +0100
++++ gettext-tools/gnulib-lib/stpncpy.c	2013-06-10 10:12:55.000000000 +0100
+@@ -31,7 +31,7 @@
+ /* Copy no more than N bytes of SRC to DST, returning a pointer past the
+    last non-NUL byte written into DST.  */
+ char *
+-__stpcpy (char *dest, const char *src, size_t n)
++__stpncpy (char *dest, const char *src, size_t n)
+ {
+   char c;
+   char *s = dest;
