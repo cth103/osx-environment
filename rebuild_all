@@ -7,7 +7,7 @@ echo "Base: $CBS_BASE"
 $CBS_BASE/clean
 
 # Packages in dependency order
-builds="expat freetype fontconfig"
+builds="jpeg tiff png expat freetype fontconfig"
 builds="$builds boost sndfile imagemagick ssh"
 builds="$builds ffi gettext glib sigc++ glibmm xml2 xml++ wxwidgets"
 
