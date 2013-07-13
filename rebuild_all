@@ -7,8 +7,8 @@ echo "Base: $CBS_BASE"
 $CBS_BASE/clean
 
 # Packages in dependency order
-builds="jpeg tiff png expat freetype fontconfig"
-builds="$builds boost sndfile imagemagick ssh"
+builds="jpeg tiff png expat freetype fontconfig xmlsec xslt"
+builds="$builds boost sndfile libtool imagemagick ssh"
 builds="$builds ffi gettext glib sigc++ glibmm xml2 xml++ wxwidgets"
 
 echo "Building: $builds"
