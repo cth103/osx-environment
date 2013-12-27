@@ -10,6 +10,7 @@ $CBS_BASE/clean
 builds="zip curl quickmail jpeg tiff png expat freetype fontconfig xmlsec xslt"
 builds="$builds boost sndfile libtool imagemagick ssh"
 builds="$builds ffi gettext glib sigc++ glibmm xml2 xml++ wxwidgets"
+builds="$builds pixman cairo cairomm pango pangomm"
 
 echo "Building: $builds"
 
