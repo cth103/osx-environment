@@ -1,7 +1,7 @@
 #!/bin/bash -e
 
-tar xjf $CBS_ARCHIVES/wxWidgets-2.9.4.tar.bz2
-cd wxWidgets-2.9.4
+tar xjf $CBS_ARCHIVES/wxWidgets-3.0.0.tar.bz2
+cd wxWidgets-3.0.0
 mkdir build-optimised
 cd build-optimised
 
