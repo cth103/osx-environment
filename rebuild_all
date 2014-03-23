@@ -7,9 +7,9 @@ echo "Base: $CBS_BASE"
 $CBS_BASE/clean
 
 # Packages in dependency order
-builds="zip curl quickmail jpeg tiff png expat freetype fontconfig xmlsec xslt"
+builds="zip curl quickmail jpeg tiff png expat freetype fontconfig xml2 xmlsec xslt"
 builds="$builds boost sndfile libtool imagemagick ssh"
-builds="$builds ffi gettext glib sigc++ glibmm xml2 xml++ wxwidgets"
+builds="$builds ffi gettext glib sigc++ glibmm xml++ wxwidgets"
 builds="$builds pixman cairo cairomm pango pangomm"
 builds="$builds lo fftw jack"
 

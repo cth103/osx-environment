@@ -11,3 +11,4 @@ CPPFLAGS="-I$CBS_ROOT/include" LDFLAGS="-L$CBS_ROOT/lib" \
   --enable-universal-binary=$CBS_MACOSX_ARCH
 make $CBS_PARALLEL
 make install
+cp ../include/wx/preferences.h $CBS_ROOT/include/wx-3.0/wx
