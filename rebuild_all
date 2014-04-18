@@ -6,12 +6,26 @@ echo "Base: $CBS_BASE"
 
 $CBS_BASE/clean
 
+# glib -> gettext ffi 
+# glibmm -> sigc++
+# gtk -> atk pango cairo gdk-pixbuf
+# pango -> harfbuzz cairo freetype fontconfig
+# cairo -> pixman png
+# gdk-pixbuf -> tiff iconv jpeg
+# gtkmm -> pangomm atkmm
+# pangomm -> cairomm
+# gnomecanvas -> intltool art
+# harfbuzz -> freetype
+# jack -> db
+
 # Packages in dependency order
 builds="zip curl quickmail jpeg tiff png expat freetype fontconfig xml2 xmlsec xslt"
 builds="$builds boost sndfile libtool imagemagick ssh"
 builds="$builds ffi gettext glib sigc++ glibmm xml++ wxwidgets"
-builds="$builds pixman cairo cairomm pango pangomm"
-builds="$builds lo fftw jack"
+builds="$builds pixman cairo cairomm freetype harfbuzz pango pangomm"
+builds="$builds lo fftw db jack raptor lrdf aubio serd sord lv2 sratom lilv suil ogg flac samplerate"
+builds="$builds atk iconv gdk-pixbuf gtk art intltool gnomecanvas cairomm pangomm atkmm gtkmm gnomecanvasmm"
+builds="$builds taglib vamp-plugin-sdk ladspa rubberband"
 
 echo "Building: $builds"
 

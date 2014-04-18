@@ -1,0 +1,11 @@
+--- drivers/coreaudio/Makefile.orig	2014-04-12 12:20:12.000000000 +0100
++++ drivers/coreaudio/Makefile	2014-04-12 12:20:14.000000000 +0100
+@@ -249,7 +249,7 @@
+ top_builddir = ../..
+ top_srcdir = ../..
+ MAINTAINERCLEANFILES = Makefile.in
+-AM_CFLAGS = $(JACK_CFLAGS) -include /System/Library/Frameworks/Carbon.framework/Headers/Carbon.h
++AM_CFLAGS = $(JACK_CFLAGS) -include /Users/carl/SDK/MacOSX10.6.sdk/System/Library/Frameworks/Carbon.framework/Versions/A/Headers/Carbon.h
+ plugindir = $(ADDON_DIR)
+ plugin_LTLIBRARIES = jack_coreaudio.la
+ jack_coreaudio_la_LDFLAGS = -module -avoid-version -framework CoreAudio -framework CoreServices -framework AudioUnit

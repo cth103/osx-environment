@@ -1,0 +1,13 @@
+--- wscript.orig	2014-04-11 21:56:11.000000000 +0100
++++ wscript	2014-04-11 21:56:39.000000000 +0100
+@@ -103,8 +103,8 @@
+         ctx.env['cshlib_PATTERN'] = 'lib%s.dll'
+ 
+     if target_platform == 'darwin':
+-        ctx.env.CFLAGS += ['-arch', 'i386', '-arch', 'x86_64']
+-        ctx.env.LINKFLAGS += ['-arch', 'i386', '-arch', 'x86_64']
++        ctx.env.CFLAGS += ['-arch', 'x86_64']
++        ctx.env.LINKFLAGS += ['-arch', 'x86_64']
+         ctx.env.FRAMEWORK = ['CoreFoundation', 'AudioToolbox', 'Accelerate']
+         ctx.define('HAVE_ACCELERATE', 1)
+ 

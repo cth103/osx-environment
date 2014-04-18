@@ -1,0 +1,29 @@
+--- libjack/client.c.orig	2014-04-16 19:54:39.000000000 +0100
++++ libjack/client.c	2014-04-16 19:54:48.000000000 +0100
+@@ -168,7 +168,7 @@
+ 	}
+ 
+ 	if (fgets (buf, sizeof (buf), in) == NULL) {
+-		fclose (in);
++		pclose (in);
+ 		free (pathcopy);
+ 		return -1;
+ 	}
+@@ -177,7 +177,7 @@
+ 
+ 	if (buf[len-1] != '\n') {
+ 		/* didn't get a whole line */
+-		fclose (in);
++		pclose (in);
+ 		free (pathcopy);
+ 		return -1;
+ 	}
+@@ -190,7 +190,7 @@
+ 	memcpy (jack_tmpdir, buf, len-1);
+ 	jack_tmpdir[len-1] = '\0';
+ 	
+-	fclose (in);
++	pclose (in);
+ 	free (pathcopy);
+ 
+ 	return 0;
