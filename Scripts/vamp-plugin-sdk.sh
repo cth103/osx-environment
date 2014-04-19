@@ -4,8 +4,10 @@ set -e
 
 tar xJf $CBS_ARCHIVES/vamp-plugin-sdk-2.5.tar.gz
 cd vamp-plugin-sdk-2.5
-make $CBS_PARALLEL -f build/Makefile.osx sdk
-cp *.dylib $CBS_ROOT/lib
+patch -p0 < $CBS_PATCHES/vamp-plugin-sdk-$CBS_VARIANT.patch
+# Dynamic libs don't work for some strange reason
+make $CBS_PARALLEL -f build/Makefile.osx sdkstatic
+cp *.a $CBS_ROOT/lib
 cp -r vamp-sdk $CBS_ROOT/include
 cp -r vamp-hostsdk $CBS_ROOT/include
 cp -r vamp $CBS_ROOT/include

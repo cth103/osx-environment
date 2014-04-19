@@ -1,6 +1,6 @@
---- Makefile.osx.orig	2014-04-17 22:09:02.000000000 +0100
-+++ Makefile.osx	2014-04-17 23:08:52.000000000 +0100
-@@ -1,24 +1,24 @@
+--- Makefile.osx.orig	2014-04-19 17:43:23.000000000 +0100
++++ Makefile.osx	2014-04-19 17:44:21.000000000 +0100
+@@ -1,28 +1,28 @@
  
  CXX		:= g++
  CC		:= gcc
@@ -31,6 +31,11 @@
  DYNAMIC_EXTENSION	:= .dylib
  
  PROGRAM_TARGET 		:= bin/rubberband
+-STATIC_TARGET  		:= lib/librubberband.a
++STATIC_TARGET  		:= librubberband.a
+ DYNAMIC_TARGET 		:= lib/librubberband$(DYNAMIC_EXTENSION)
+ VAMP_TARGET    		:= lib/vamp-rubberband$(DYNAMIC_EXTENSION)
+ LADSPA_TARGET  		:= lib/ladspa-rubberband$(DYNAMIC_EXTENSION)
 @@ -130,10 +130,10 @@
  	$(CXX) $(DYNAMIC_LDFLAGS) $^ -o $@ $(LIBRARY_LIBS) $(LDFLAGS)
  
