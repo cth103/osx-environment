@@ -19,8 +19,8 @@ $CBS_BASE/clean
 # jack -> db
 
 # Packages in dependency order
-builds="zip curl quickmail jpeg tiff png expat freetype fontconfig xml2 xmlsec xslt"
-builds="$builds boost sndfile libtool imagemagick ssh"
+builds="zip curl quickmail jpeg tiff png expat freetype fontconfig xml2 xslt"
+builds="$builds boost sndfile libtool imagemagick ssh xmlsec"
 builds="$builds ffi gettext glib sigc++ glibmm xml++ wxwidgets"
 builds="$builds pixman cairo cairomm freetype harfbuzz pango pangomm"
 builds="$builds lo fftw db jack raptor lrdf aubio serd sord lv2 sratom lilv suil ogg flac samplerate"
