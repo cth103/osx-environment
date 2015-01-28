@@ -6,3 +6,4 @@ Build
 Log
 Repos
 .*.swp
+.DS_Store
