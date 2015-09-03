@@ -2,6 +2,7 @@
 
 tar xjf $CBS_ARCHIVES/wxWidgets-3.0.0.tar.bz2
 cd wxWidgets-3.0.0
+patch -p1 < $CBS_PATCHES/wxwidgets-ru-advanced.patch
 mkdir build-optimised
 cd build-optimised
 
