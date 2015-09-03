@@ -2,7 +2,7 @@
 
 set -e
 
-tar xzf $CBS_ARCHIVES/db-5.3.21.tar.gz
+tar xzf $CBS_ARCHIVES/db-6.1.19.tar.gz
 cd db-5.3.21/
 patch src/dbinc/atomic.h < $CBS_PATCHES/db.patch
 cd build_unix

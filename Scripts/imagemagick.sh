@@ -1,7 +1,7 @@
 #!/bin/bash -e
 
-tar xzf $CBS_ARCHIVES/ImageMagick-6.7.7-0.tar.gz
-cd ImageMagick-6.7.7-0
+tar xzf $CBS_ARCHIVES/ImageMagick-6.7.7-10.tar.gz
+cd ImageMagick-6.7.7-10
 
 # We get a crash in omp_get_max_threads if we have OpenMP enabled
 CFLAGS="-I$CBS_ROOT/include $CBS_OSX_FLAGS" \
