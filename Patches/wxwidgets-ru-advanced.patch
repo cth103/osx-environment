@@ -1,0 +1,19 @@
+commit af22b982346717ff77fdd3601bd6b5048b2d75c9
+Author: Carl Hetherington <cth@carlh.net>
+Date:   Sun Mar 8 09:24:22 2015 +0000
+
+    ru translation for 'Advanced'
+
+diff --git a/locale/ru.po b/locale/ru.po
+index f22848b..d58fe30 100644
+--- a/locale/ru.po
++++ b/locale/ru.po
+@@ -1229,7 +1229,7 @@ msgstr "Добавление вкус не utxt"
+ 
+ #: ../src/common/preferencescmn.cpp:41
+ msgid "Advanced"
+-msgstr ""
++msgstr "Продвинутые"
+ 
+ #: ../src/richtext/richtextliststylepage.cpp:435
+ msgid "After a paragraph:"
