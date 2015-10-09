@@ -1,7 +1,7 @@
 #!/bin/bash -e
 
-tar xjf $CBS_ARCHIVES/boost_1_52_0.tar.bz2
-cd boost_1_52_0
+tar xjf $CBS_ARCHIVES/boost_1_59_0.tar.bz2
+cd boost_1_59_0
 ./bootstrap.sh --without-icu --without-libraries=context --without-libraries=python --without-libraries=mpi 
 echo "using darwin : : g++ : <cxxflags>\"-isysroot $CBS_MACOSX_SDK\" <linkflags>\"-isysroot $CBS_MACOSX_SDK\" : ;" > user-config.jam
 
