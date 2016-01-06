@@ -1,0 +1,11 @@
+--- configure.orig	2016-01-06 22:30:39.000000000 +0000
++++ configure	2016-01-06 22:31:29.000000000 +0000
+@@ -18497,7 +18497,7 @@
+ 		enable_external_libs=yes
+ 
+ 		EXTERNAL_CFLAGS="$FLAC_CFLAGS $OGG_CFLAGS $VORBISENC_CFLAGS $SPEEX_CFLAGS"
+-		EXTERNAL_LIBS="$FLAC_LIBS $VORBISENC_LIBS $SPEEX_LIBS"
++		EXTERNAL_LIBS="$FLAC_LIBS $VORBISENC_LIBS $VORBIS_LIBS $OGG_LIBS $SPEEX_LIBS"
+ 	else
+ 		echo
+ 		{ $as_echo "$as_me:${as_lineno-$LINENO}: WARNING: *** One or more of the external libraries (ie libflac, libogg and" >&5
