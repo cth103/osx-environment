@@ -26,7 +26,7 @@ builds="$builds ffi gettext glib sigc++ glibmm xml++ wxwidgets"
 builds="$builds pixman cairo cairomm freetype harfbuzz pango pangomm"
 builds="$builds lo fftw db jack raptor lrdf aubio serd sord lv2 sratom lilv suil samplerate"
 builds="$builds atk iconv gdk-pixbuf gtk art intltool gnomecanvas cairomm pangomm atkmm gtkmm gnomecanvasmm"
-builds="$builds taglib vamp-plugin-sdk ladspa rubberband soxr icu"
+builds="$builds taglib vamp-plugin-sdk ladspa rubberband soxr icu nettle"
 
 echo "Building: $builds"
 
