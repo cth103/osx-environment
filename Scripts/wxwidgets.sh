@@ -1,8 +1,9 @@
 #!/bin/bash -e
 
 tar xjf $CBS_ARCHIVES/wxWidgets-3.0.2.tar.bz2
-patch -p1 < $CBS_PATCHES/wxwidgets-ru-advanced.patch
 cd wxWidgets-3.0.2
+patch -p1 < $CBS_PATCHES/wxwidgets-ru-advanced.patch
+patch -p0 < $CBS_PATCHES/wxwidgets-osx-zorder.patch
 mkdir build-optimised
 cd build-optimised
 

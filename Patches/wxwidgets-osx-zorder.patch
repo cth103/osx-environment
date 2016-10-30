@@ -1,0 +1,13 @@
+Index: src/osx/dialog_osx.cpp
+===================================================================
+--- src/osx/dialog_osx.cpp	(revision 3f66f6a5b3583b02c34854556eb83e3a808524ce)
++++ src/osx/dialog_osx.cpp	(revision 2fa4a0be4ecd4169aa655f296733fe6ca99048e2)
+@@ -179,4 +179,8 @@
+     SetReturnCode(retCode);
+     Show(false);
++
++    // Prevent app frame from taking z-order precedence
++    if( GetParent() )
++        GetParent()->Raise();
+ }
+ 
