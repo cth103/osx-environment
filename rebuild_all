@@ -2,8 +2,6 @@
 
 export CBS_BASE=$(cd $(dirname "$0"); pwd)
 
-echo "Base: $CBS_BASE"
-
 $CBS_BASE/clean
 
 # pkg-config -> glib
