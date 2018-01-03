@@ -2,11 +2,10 @@
 
 set -e
 
-tar xJf $CBS_ARCHIVES/libzip-0.11.1.tar.xz
-cd libzip-0.11.1
-PATH=$PATH:$CBS_ROOT/bin CC=$CBS_CC CFLAGS="$CBS_OSX_FLAGS" CPPFLAGS="-I$CBS_ROOT/include -L$CBS_ROOT/lib" \
-    LDFLAGS="$CBS_OSX_FLAGS -L$CBS_ROOT/lib" \
-    ./configure --prefix=$CBS_ROOT
+tar xJf $CBS_ARCHIVES/libzip-1.4.0.tar.xz
+mkdir -p libzip-build
+cd libzip-build
+CMAKE_OSX_ARCHITECTURES="$CBS_MACOSX_ARCH" cmake ../libzip-1.4.0 -DCMAKE_INSTALL_PREFIX=$CBS_ROOT -DCMAKE_OSX_SYSROOT=$CBS_MACOSX_SDK
 make $CBS_PARALLEL
 make install
 
