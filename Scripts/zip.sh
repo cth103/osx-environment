@@ -1,11 +1,19 @@
 #!/bin/bash -e
 
+# I'm building this static, as the shared libraries cmake spits out
+# have their dependencies listed as @rpath/thing.dylib which confuses
+# the DCP-o-matic build scripts.  I tried to make fucking cmake do 
+# the same as everybody else and list deps with absolute paths but
+# I failed.
+
 set -e
 
 tar xJf $CBS_ARCHIVES/libzip-1.4.0.tar.xz
 mkdir -p libzip-build
 cd libzip-build
-CMAKE_OSX_ARCHITECTURES="$CBS_MACOSX_ARCH" cmake ../libzip-1.4.0 -DCMAKE_INSTALL_PREFIX=$CBS_ROOT -DCMAKE_OSX_SYSROOT=$CBS_MACOSX_SDK
+CMAKE_OSX_ARCHITECTURES="$CBS_MACOSX_ARCH" cmake ../libzip-1.4.0 \
+   -DCMAKE_INSTALL_PREFIX=$CBS_ROOT -DCMAKE_OSX_SYSROOT=$CBS_MACOSX_SDK -DBUILD_SHARED_LIBS=FALSE
 make $CBS_PARALLEL
 make install
+
 
