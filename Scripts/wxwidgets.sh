@@ -4,6 +4,7 @@ tar xjf $CBS_ARCHIVES/wxWidgets-3.0.2.tar.bz2
 cd wxWidgets-3.0.2
 patch -p1 < $CBS_PATCHES/wxwidgets-ru-advanced.patch
 patch -p0 < $CBS_PATCHES/wxwidgets-osx-zorder.patch
+patch -p0 < $CBS_PATCHES/wxwidgets-checkbox-colours.patch
 mkdir build-optimised
 cd build-optimised
 

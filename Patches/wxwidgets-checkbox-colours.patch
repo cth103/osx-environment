@@ -1,0 +1,108 @@
+--- src/osx/cocoa/window.mm.orig	2018-01-05 11:08:33.000000000 +0000
++++ src/osx/cocoa/window.mm	2018-01-05 11:11:17.000000000 +0000
+@@ -2444,6 +2444,63 @@
+ 
+ void wxWidgetCocoaImpl::SetLabel( const wxString& title, wxFontEncoding encoding )
+ {
++    if ( [m_osxView respondsToSelector:@selector(setAttributedTitle:) ] )
++    {
++        wxFont f = GetWXPeer()->GetFont();
++        // we should not override system font colors unless explicitly specified
++        wxColour col = GetWXPeer()->UseFgCol() ? GetWXPeer()->GetForegroundColour() : wxNullColour;
++        if ( f.GetStrikethrough() || f.GetUnderlined() || col.IsOk() )
++        {
++            wxCFStringRef cf(title, encoding );
++
++            NSMutableAttributedString *attrString = [[NSMutableAttributedString alloc]
++                                                     initWithString:cf.AsNSString()];
++
++            [attrString beginEditing];
++
++            NSTextAlignment textAlign;
++            if ( [m_osxView isKindOfClass:[NSControl class]] )
++                textAlign = [(id)m_osxView alignment];
++            else
++                textAlign = NSCenterTextAlignment;
++            [attrString setAlignment:textAlign
++                               range:NSMakeRange(0, [attrString length])];
++
++            [attrString addAttribute:NSFontAttributeName
++                               value:f.OSXGetNSFont()
++                               range:NSMakeRange(0, [attrString length])];
++            if ( f.GetStrikethrough() )
++            {
++                [attrString addAttribute:NSStrikethroughStyleAttributeName
++                                   value:@(NSUnderlineStyleSingle)
++                                   range:NSMakeRange(0, [attrString length])];
++            }
++
++            if ( f.GetUnderlined() )
++            {
++                [attrString addAttribute:NSUnderlineStyleAttributeName
++                                   value:@(NSUnderlineStyleSingle)
++                                   range:NSMakeRange(0, [attrString length])];
++
++            }
++
++            if ( col.IsOk() )
++            {
++                [attrString addAttribute:NSForegroundColorAttributeName
++                                   value:col.OSXGetNSColor()
++                                   range:NSMakeRange(0, [attrString length])];
++            }
++
++            [attrString endEditing];
++
++            [(id)m_osxView setAttributedTitle:attrString];
++            
++            [attrString release];
++
++            return;
++        }
++    }
++
+     if ( [m_osxView respondsToSelector:@selector(setTitle:) ] )
+     {
+         wxCFStringRef cf( title , encoding );
+@@ -2683,13 +2740,13 @@
+     if ( [m_osxView isKindOfClass:[NSScrollView class] ] )
+         targetView = [(NSScrollView*) m_osxView documentView];
+ 
++
+     if ([targetView respondsToSelector:@selector(setFont:)])
+         [targetView setFont: font.OSXGetNSFont()];
+     if ([targetView respondsToSelector:@selector(setTextColor:)])
+-        [targetView setTextColor:[NSColor colorWithCalibratedRed:(CGFloat) (col.Red() / 255.0)
+-                                                                 green:(CGFloat) (col.Green() / 255.0)
+-                                                                  blue:(CGFloat) (col.Blue() / 255.0)
+-                                                                 alpha:(CGFloat) (col.Alpha() / 255.0)]];
++        [targetView setTextColor: col.OSXGetNSColor()];
++    if ([m_osxView respondsToSelector:@selector(setAttributedTitle:)])
++        SetLabel(wxStripMenuCodes(GetWXPeer()->GetLabel(), wxStrip_Mnemonics), GetWXPeer()->GetFont().GetEncoding());
+ }
+ 
+ void wxWidgetCocoaImpl::SetToolTip(wxToolTip* tooltip)
+--- include/wx/window.h.orig	2018-01-05 11:38:33.000000000 +0000
++++ include/wx/window.h	2018-01-05 11:38:59.000000000 +0000
+@@ -1089,6 +1089,10 @@
+     {
+         return m_hasBgCol;
+     }
++    bool UseFgCol() const
++    {
++        return m_hasFgCol;
++    }
+ 
+     virtual bool SetForegroundColour(const wxColour& colour);
+     void SetOwnForegroundColour(const wxColour& colour)
+--- interface/wx/window.h.orig	2018-01-05 11:37:43.000000000 +0000
++++ interface/wx/window.h	2018-01-05 11:38:18.000000000 +0000
+@@ -2060,6 +2060,8 @@
+     */
+     bool UseBgCol() const;
+ 
++    bool UseFgCol() const;
++
+     /**
+         Sets the font of the window but prevents it from being inherited by the
+         children of this window.
