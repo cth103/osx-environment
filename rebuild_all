@@ -22,7 +22,7 @@ $CBS_BASE/clean
 # Basics and DCP-o-matic
 builds="zip curl jpeg tiff png expat freetype fontconfig xml2 xslt pkg-config"
 builds="$builds ogg vorbis flac"
-builds="$builds boost sndfile libtool imagemagick ssh xmlsec"
+builds="$builds boost sndfile libtool imagemagick ssh xmlsec x264"
 builds="$builds ffi gettext glib sigc++ glibmm xml++ wxwidgets"
 builds="$builds pixman freetype fontconfig cairo cairomm harfbuzz pango pangomm"
 builds="$builds icu nettle samplerate"
