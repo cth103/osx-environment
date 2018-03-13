@@ -3,6 +3,5 @@
 export CBS_PARALLEL="-j4"
 export CBS_MACOSX_VERSION=10.6
 export CBS_MACOSX_SDK_PREFIX=/Users/carl/SDK
-export CBS_MACOSX_SDK_INCLUDE=$CBS_MACOSX_SDK_PREFIX/MacOS.$CBS_MACOSX_VERSION.sdk/usr/include
 export CBS_CMAKE="cmake"
 
