@@ -57,3 +57,4 @@ $CURL http://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.14.tar.gz
 $CURL https://launchpad.net/intltool/trunk/0.50.2/+download/intltool-0.50.2.tar.gz
 $CURL http://downloads.xiph.org/releases/vorbis/libvorbis-1.3.5.tar.xz
 $CURL https://pkg-config.freedesktop.org/releases/pkg-config-0.29.1.tar.gz
+$CURL https://www.openssl.org/source/openssl-1.0.2n.tar.gz
