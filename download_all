@@ -48,7 +48,7 @@ $CURL http://xmlsoft.org/sources/libxslt-1.1.28.tar.gz
 $CURL http://downloads.sourceforge.net/project/imagemagick/old-sources/6.x/6.7/ImageMagick-6.7.7-10.tar.gz
 $CURL https://www.aleksey.com/xmlsec/download/xmlsec1-1.2.19.tar.gz
 $CURL http://ftp.gnome.org/pub/gnome/sources/glib/2.40/glib-2.40.0.tar.xz
-$CURL http://ftp.gnome.org/pub/GNOME/sources/libsigc++/2.3/libsigc++-2.3.1.tar.xz
+$CURL http://ftp.gnome.org/pub/GNOME/sources/libsigc++/2.4/libsigc++-2.4.1.tar.xz
 $CURL http://downloads.sourceforge.net/project/wxwindows/3.0.2/wxWidgets-3.0.2.tar.bz2
 $CURL http://cairographics.org/releases/pixman-0.32.2.tar.gz
 $CURL http://ftp.gnome.org/pub/GNOME/sources/libxml++/2.34/libxml++-2.34.2.tar.xz
