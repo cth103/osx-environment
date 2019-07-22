@@ -1,7 +1,7 @@
 #!/bin/bash -e
 
 tar xjf $CBS_ARCHIVES/last_x264.tar.bz2
-cd x264-snapshot-20170511-2245
+cd x264-snapshot-*
 if [ "$CBS_VARIANT" == "32" ]; then
   host="--host=i386-apple-darwin"
 fi
