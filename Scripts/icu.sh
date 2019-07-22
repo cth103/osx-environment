@@ -2,7 +2,7 @@
 
 set -e
 
-tar xJf $CBS_ARCHIVES/icu4c-52_1-src.tgz
+tar xJf $CBS_ARCHIVES/icu4c-52_2-src.tgz
 cd icu/source
 PATH=$PATH:$CBS_ROOT/bin CC=$CBS_CC CFLAGS="$CBS_OSX_FLAGS" CXXFLAGS="$CBS_OSX_FLAGS" \
     CPPFLAGS="-I$CBS_ROOT/include -L$CBS_ROOT/lib" \
