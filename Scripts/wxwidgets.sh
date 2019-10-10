@@ -1,7 +1,7 @@
 #!/bin/bash -e
 
-tar xjf $CBS_ARCHIVES/wxWidgets-3.0.2.tar.bz2
-cd wxWidgets-3.0.2
+tar xjf $CBS_ARCHIVES/wxWidgets-3.0.4.tar.bz2
+cd wxWidgets-3.0.4
 patch -p1 < $CBS_PATCHES/wxwidgets-ru-advanced.patch
 patch -p0 < $CBS_PATCHES/wxwidgets-osx-zorder.patch
 patch -p0 < $CBS_PATCHES/wxwidgets-checkbox-colours.patch
