@@ -1,0 +1,10 @@
+DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
+source $DIR/config.sh
+
+export PKG_CONFIG_PATH=$DIR/64/lib/pkgconfig
+export PATH=$PATH:$DIR/64/bin
+export CFLAGS="-I$DIR/64/include -isysroot $CBS_MACOSX_SDK_PREFIX/MacOSX$CBS_MACOSX_VERSION.sdk -arch x86_64"
+export CXXFLAGS="-I$DIR/64/include -isysroot $CBS_MACOSX_SDK_PREFIX/MacOSX$CBS_MACOSX_VERSION.sdk -arch x86_64"
+export LDFLAGS=-L$DIR/64/lib
+export LINKFLAGS=-L$DIR/64/lib
+export MACOSX_DEPLOYMENT_TARGET=10.6
