@@ -11,7 +11,7 @@ else
   arch="darwin64-x86_64-cc"
 fi
 
-CC=$CBS_CC CFLAGS="$CBS_OSX_FLAGS" CPPFLAGS="-I$CBS_ROOT/include -L$CBS_ROOT/lib" LDFLAGS="$CBS_OSX_FLAGS -L$CBS_ROOT/lib" \
+CC="$CBS_CC $CBS_OSX_FLAGS" CPPFLAGS="-I$CBS_ROOT/include -L$CBS_ROOT/lib" LDFLAGS="$CBS_OSX_FLAGS -L$CBS_ROOT/lib" \
     ./Configure --prefix=$CBS_ROOT $arch
 
 make $CBS_PARALLEL
