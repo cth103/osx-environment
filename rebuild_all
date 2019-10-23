@@ -2,6 +2,11 @@
 
 export CBS_BASE=$(cd $(dirname "$0"); pwd)
 
+keep_going=0
+if [ "$1" == "-k" ]; then
+  keep_going=1
+fi
+
 $CBS_BASE/clean
 
 # pkg-config -> glib
@@ -24,13 +29,8 @@ builds="zip curl jpeg tiff png expat freetype pkg-config fontconfig xml2 xslt "
 builds="$builds ogg vorbis flac"
 builds="$builds boost sndfile libtool imagemagick ssh openssl xmlsec x264"
 builds="$builds ffi gettext glib sigc++ glibmm xml++ wxwidgets"
-builds="$builds pixman freetype fontconfig cairo cairomm harfbuzz pango pangomm"
+builds="$builds pixman cairo cairomm harfbuzz pango pangomm"
 builds="$builds icu nettle samplerate"
-
-# Extra stuff for Ardour
-# builds="$builds archive lo taglib vamp-plugin-sdk"
-# builds="$builds fftw ladspa rubberband aubio raptor lrdf lv2 serd sord sratom lilv"
-# builds="$builds suil atk gdk-pixbuf gtk atkmm gtkmm db jack"
 
 echo "Building: $builds"
 
@@ -38,7 +38,11 @@ errors=0
 for s in $builds; do
   echo "  Build: $s"
   $CBS_BASE/build_one $s
-  error=`expr $errors + $?`
+  r=$?
+  error=`expr $errors + $r`
+  if [ "$r" != "0" -a "$keep_going" == "0" ]; then
+    exit 1
+  fi
 done
 
 if [ "$errors" == "0" ]; then
