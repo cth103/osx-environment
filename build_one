@@ -55,7 +55,7 @@ for v in $CBS_BASE/Variants/*; do
     echo -n "    $PACKAGE for $CBS_VARIANT... "
     bash $CBS_BASE/Scripts/$PACKAGE.sh > $CBS_BASE/Log/$CBS_VARIANT/$PACKAGE.log 2>&1
     if [ "$?" != "0" ]; then
-      echo "Error"
+      echo "********* ERROR!"
       errors=`expr $errors + 1`
     else
       echo "OK"
