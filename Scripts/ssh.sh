@@ -1,6 +1,6 @@
 #!/bin/bash -e
 
-VERSION=0.8.4
+VERSION=0.7.3
 
 tar xJf $CBS_ARCHIVES/libssh-${VERSION}.tar.xz
 mkdir -p libssh-build
