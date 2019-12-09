@@ -30,7 +30,7 @@ builds="$builds ogg vorbis flac"
 builds="$builds boost sndfile libtool imagemagick ssh openssl xmlsec x264"
 builds="$builds ffi gettext glib sigc++ glibmm xml++ wxwidgets"
 builds="$builds pixman cairo cairomm harfbuzz pango pangomm"
-builds="$builds icu nettle samplerate"
+builds="$builds icu nettle samplerate xerces"
 
 echo "Building: $builds"
 

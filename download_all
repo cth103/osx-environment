@@ -56,3 +56,4 @@ dl https://download.videolan.org/pub/videolan/x264/snapshots x264-snapshot-20191
 dl https://github.com/unicode-org/icu/releases/download/release-52-2 icu4c-52_2-src.tgz
 dl https://ftp.gnu.org/gnu/nettle nettle-3.2.tar.gz
 dl http://www.mega-nerd.com/SRC libsamplerate-0.1.8.tar.gz
+dl http://apache.mirror.iphh.net//xerces/c/3/sources xerces-c-3.2.2.tar.bz2
