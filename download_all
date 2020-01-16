@@ -7,11 +7,21 @@ source ./config.sh
 CURL="$CBS_CURL -L -O -f"
 
 dl() {
+  set +e
   if [ "$DIRECT" == "1" ]; then
     $CURL $1/$2
+    if [ "$?" != "0" ]; then
+      echo "Failed to download $1/$2"
+      exit 1
+    fi
   else
     $CURL https://dcpomatic.com/deps/osx/$2
+    if [ "$?" != "0" ]; then
+      echo "Failed to download $2 from dcpomatic.com"
+      exit 1
+    fi
   fi
+  set -e
 }
 
 mkdir -p Archives
