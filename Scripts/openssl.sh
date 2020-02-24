@@ -14,6 +14,6 @@ fi
 CC="$CBS_CC $CBS_OSX_FLAGS" CPPFLAGS="-I$CBS_ROOT/include -L$CBS_ROOT/lib" LDFLAGS="$CBS_OSX_FLAGS -L$CBS_ROOT/lib" \
     ./Configure --prefix=$CBS_ROOT $arch
 
-make $CBS_PARALLEL
+make -j1
 make install
 
