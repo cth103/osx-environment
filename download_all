@@ -51,7 +51,7 @@ dl http://downloads.sourceforge.net/project/libpng/libpng15/older-releases/1.5.1
 dl http://download.savannah.gnu.org/releases/freetype freetype-2.4.10.tar.gz
 dl http://xmlsoft.org/sources libxml2-2.9.1.tar.gz
 dl http://xmlsoft.org/sources libxslt-1.1.28.tar.gz
-dl http://downloads.sourceforge.net/project/imagemagick/old-sources/6.x/6.7 ImageMagick-6.7.7-10.tar.gz
+dl https://imagemagick.org/download/releases/ImageMagick-7.0.10-31.tar.xz ImageMagick-7.0.10-31.tar.xz
 dl https://www.aleksey.com/xmlsec/download/old xmlsec1-1.2.19.tar.gz
 dl http://ftp.gnome.org/pub/gnome/sources/glib/2.40 glib-2.40.0.tar.xz
 dl http://ftp.gnome.org/pub/GNOME/sources/libsigc++/2.4 libsigc++-2.4.1.tar.xz
@@ -67,4 +67,4 @@ dl https://github.com/unicode-org/icu/releases/download/release-52-2 icu4c-52_2-
 dl https://ftp.gnu.org/gnu/nettle nettle-3.2.tar.gz
 dl http://www.mega-nerd.com/SRC libsamplerate-0.1.8.tar.gz
 dl http://apache.mirror.iphh.net//xerces/c/3/sources xerces-c-3.2.2.tar.bz2
-dl https://github.com/nanomsg/nanomsg/archive/nanomsg-1.1.5.tar.gz
+dl https://github.com/nanomsg/nanomsg/archive nanomsg-1.1.5.tar.gz
