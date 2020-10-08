@@ -31,7 +31,7 @@ dl http://www.mega-nerd.com/libsndfile/files libsndfile-1.0.25.tar.gz
 dl https://libzip.org/download libzip-1.4.0.tar.xz
 dl https://curl.haxx.se/download curl-7.32.0.tar.bz2
 dl http://ftp.gnome.org/pub/GNOME/sources/glibmm/2.38 glibmm-2.38.1.tar.xz
-dl http://sourceforge.net/projects/boost/files/boost/1.59.0 boost_1_59_0.tar.bz2
+dl http://sourceforge.net/projects/boost/files/boost/1.74.0 boost_1_74_0.tar.bz2
 dl http://cairographics.org/releases cairo-1.12.16.tar.xz
 dl http://cairographics.org/releases cairomm-1.10.0.tar.gz
 dl http://sourceforge.net/projects/expat/files/expat/2.1.0 expat-2.1.0.tar.gz
