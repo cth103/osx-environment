@@ -1,4 +1,4 @@
-#!/bin/bassh -e
+#!/bin/bash -e
 
 tar xzf $CBS_ARCHIVES/tiff-4.0.10.tar.gz
 cd tiff-4.0.10
