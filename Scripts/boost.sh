@@ -6,7 +6,7 @@ patch -p1 < $CBS_PATCHES/boost-macos-warning.patch
 ./bootstrap.sh --without-icu --without-libraries=context --without-libraries=python --without-libraries=mpi 
 echo "using darwin : : g++ : <cxxflags>\"-isysroot $CBS_MACOSX_SDK\" <linkflags>\"-isysroot $CBS_MACOSX_SDK\" : ;" > user-config.jam
 
-if [ "$CBS_MACOSX_ARCH" == "i386" ]; then
+if [ "$CBS_CLANG_ARCH" == "i386" ]; then
   am=32
 else
   am=64

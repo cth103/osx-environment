@@ -1,1 +1,2 @@
-export CBS_MACOSX_ARCH=arm64
+export CBS_CLANG_ARCH=arm64
+export CBS_CONFIGURE_ARCH=arm
