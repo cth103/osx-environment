@@ -22,10 +22,12 @@ $CBS_BASE/clean
 # harfbuzz -> freetype
 # jack -> db
 
+./build_one pkg-config x86_64
+
 # Packages in dependency order
 
 # Basics and DCP-o-matic
-builds="zip curl jpeg tiff png expat freetype pkg-config fontconfig xml2 xslt "
+builds="zip curl jpeg tiff png expat freetype fontconfig xml2 xslt "
 builds="$builds ogg vorbis flac"
 builds="$builds boost sndfile libtool openssl ssh xmlsec x264"
 builds="$builds ffi gettext glib sigc++ glibmm xml++ wxwidgets"
