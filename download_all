@@ -52,9 +52,9 @@ dl http://download.savannah.gnu.org/releases/freetype freetype-2.4.10.tar.gz
 dl http://xmlsoft.org/sources libxml2-2.9.1.tar.gz
 dl http://xmlsoft.org/sources libxslt-1.1.28.tar.gz
 dl https://imagemagick.org/download/releases/ImageMagick-7.0.10-31.tar.xz ImageMagick-7.0.10-31.tar.xz
-dl https://www.aleksey.com/xmlsec/download/old xmlsec1-1.2.19.tar.gz
 dl http://ftp.gnome.org/pub/gnome/sources/glib/2.40 glib-2.40.0.tar.xz
 dl http://ftp.gnome.org/pub/GNOME/sources/libsigc++/2.4 libsigc++-2.4.1.tar.xz
+dl https://www.aleksey.com/xmlsec/download xmlsec1-1.2.31.tar.gz
 dl https://github.com/wxWidgets/wxWidgets/releases/download/v3.0.4 wxWidgets-3.0.4.tar.bz2
 dl http://cairographics.org/releases pixman-0.32.2.tar.gz
 dl http://ftp.gnome.org/pub/GNOME/sources/libxml++/2.34 libxml++-2.34.2.tar.xz
