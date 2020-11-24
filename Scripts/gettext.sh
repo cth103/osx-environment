@@ -8,6 +8,6 @@ CC=$CBS_CC CFLAGS="$CBS_OSX_FLAGS -O2 -I$CBS_ROOT/include" \
     am_cv_func_iconv_works=yes \
     gl_cv_func_memchr_works=yes \
     ac_cv_func_strnlen_working=yes \
-    ./configure --prefix=$CBS_ROOT
+    ./configure --prefix=$CBS_ROOT --build=$CBS_BUILD_TRIPLE --host=$CBS_HOST_TRIPLE
 make $CBS_PARALLEL
 make install
