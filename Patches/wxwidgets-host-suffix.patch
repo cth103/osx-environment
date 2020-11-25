@@ -1,0 +1,24 @@
+--- configure.orig	2020-12-29 23:46:50.000000000 +0100
++++ configure	2020-12-29 23:47:14.000000000 +0100
+@@ -3901,7 +3901,8 @@
+ 
+ if test "$cross_compiling" != "no"; then
+     HOST_PREFIX="${host_alias}-"
+-    HOST_SUFFIX="-$host_alias"
++#    HOST_SUFFIX="-$host_alias"
++    HOST_SUFFIX=""
+ else
+     HOST_PREFIX=
+     HOST_SUFFIX=
+--- wx-config.in.orig	2021-01-01 13:12:35.000000000 +0100
++++ wx-config.in	2021-01-01 13:14:10.000000000 +0100
+@@ -1113,7 +1113,8 @@
+             _libname="@WX_LIBRARY_BASENAME_GUI@"
+         fi
+         [ $lib = base ] || _libname="${_libname}_$lib"
+-        _libname="${_libname}-@WX_RELEASE@$_target"
++        #_libname="${_libname}-@WX_RELEASE@$_target"
++        _libname="${_libname}-@WX_RELEASE@"
+ 
+         if is_static; then
+             _wxlibs="$_wxlibs ${libdir}/lib${_libname}.a"
