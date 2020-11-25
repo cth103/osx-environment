@@ -1,10 +1,23 @@
 #!/bin/bash -e
 
-tar xJf $CBS_ARCHIVES/libxml++-2.34.2.tar.xz
-cd libxml++-2.34.2
-PATH=$PATH:$CBS_ROOT/bin CC=$CBS_CC CFLAGS="$CBS_OSX_FLAGS" \
-    CXX=$CBS_CXX CXXFLAGS="$CBS_OSX_FLAGS -I$CBS_ROOT/include -L$CBS_ROOT/lib" \
-    LDFLAGS="$CBS_OSX_FLAGS" \
-    ./configure --prefix=$CBS_ROOT
-make $CBS_PARALLEL
-make install
+tar xJf $CBS_ARCHIVES/libxml++-2.42.0.tar.xz
+cd libxml++-2.42.0
+
+if [ "$CBS_CLANG_ARCH" == "arm64" ]; then
+  cat > cross_file.txt <<EOF
+[host_machine]
+system = 'darwin'
+cpu_family = 'aarch64'
+cpu = 'arm'
+endian = 'little'
+[binaries]
+pkgconfig = 'pkg-config'
+cmake = 'cmake'
+EOF
+  cross_file="--cross-file cross_file.txt"
+fi
+
+PATH=$PATH:$CBS_BUILD_BIN CC=$CBS_CC CXX=$CBS_CXX CFLAGS="$CBS_OSX_FLAGS" CPPFLAGS="-I$CBS_ROOT/include" \
+    CXXFLAGS="$CBS_OSX_FLAGS" LDFLAGS="$CBS_OSX_FLAGS -L$CBS_ROOT/lib" \
+    $MESON setup builddir $cross_file --prefix=$CBS_ROOT
+PATH=$PATH:$CBS_BUILD_BIN $CBS_BUILD_BIN/ninja -C builddir install
