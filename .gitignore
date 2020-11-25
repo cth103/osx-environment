@@ -7,3 +7,4 @@ Log
 Repos
 .*.swp
 .DS_Store
+meson-*

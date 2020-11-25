@@ -33,9 +33,12 @@ export CBS_MACOSX_SDK=$CBS_MACOSX_SDK_PREFIX/MacOSX${CBS_MACOSX_VERSION}.sdk
 
 errors=0
 
-for v in $CBS_BASE/Variants/*; do
+# Some packages (e.g. glib with glib-genmarshal) require native tools
+# (that they build) as part of the build process, so we need to build
+# the build host's version first.
+for v in x86_64 arm64; do
 
-  export CBS_VARIANT=`basename $v`
+  export CBS_VARIANT=$v
   if [ "$VARIANT" == "" -o "$VARIANT" == "$CBS_VARIANT" ]; then
 
     export CBS_ROOT=$CBS_BASE/$CBS_VARIANT
@@ -51,6 +54,7 @@ for v in $CBS_BASE/Variants/*; do
     export CBS_OSX_FLAGS="-arch $CBS_CLANG_ARCH -isysroot $CBS_MACOSX_SDK"
     export CBS_BUILD_TRIPLE=x86_64-apple-darwin
     export CBS_HOST_TRIPLE=$CBS_CONFIGURE_ARCH-apple-darwin
+    export MESON=$CBS_BASE/meson-0.56.0/meson.py
     # Ensure required directories exist
     mkdir -p $CBS_ROOT $CBS_BUILD $CBS_BASE/Log/$CBS_VARIANT
 
