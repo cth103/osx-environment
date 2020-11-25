@@ -30,7 +30,7 @@ cd Archives
 dl http://www.mega-nerd.com/libsndfile/files libsndfile-1.0.25.tar.gz
 dl https://libzip.org/download libzip-1.7.3.tar.xz
 dl https://curl.haxx.se/download curl-7.32.0.tar.bz2
-dl http://ftp.gnome.org/pub/GNOME/sources/glibmm/2.38 glibmm-2.38.1.tar.xz
+dl https://download.gnome.org/sources/glibmm/2.58 glibmm-2.58.1.tar.xz
 dl https://dl.bintray.com/boostorg/release/1.74.0/source boost_1_74_0.tar.bz2
 dl http://cairographics.org/releases cairomm-1.10.0.tar.gz
 dl http://cairographics.org/releases cairo-1.16.0.tar.xz
