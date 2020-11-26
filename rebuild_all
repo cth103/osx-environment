@@ -22,7 +22,11 @@ $CBS_BASE/clean
 # harfbuzz -> freetype
 # jack -> db
 
+export CBS_ARCHIVES=$CBS_BASE/Archives
+
 ./build_one pkg-config x86_64
+unzip $CBS_ARCHIVES/ninja-mac.zip
+mv ninja x86_64/bin
 
 # Packages in dependency order
 

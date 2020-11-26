@@ -67,6 +67,7 @@ dl https://ftp.gnu.org/gnu/nettle nettle-3.2.tar.gz
 dl http://www.mega-nerd.com/SRC libsamplerate-0.1.8.tar.gz
 dl http://apache.mirror.iphh.net//xerces/c/3/sources xerces-c-3.2.2.tar.bz2
 dl https://github.com/nanomsg/nanomsg/archive nanomsg-1.1.5.tar.gz
+dl https://github.com/ninja-build/ninja/releases/download/v1.10.1 ninja-mac.zip
 
 git clone https://code.videolan.org/videolan/x264.git
 git -C x264 checkout 4121277b40a667665d4eea1726aefdc55d12d110
