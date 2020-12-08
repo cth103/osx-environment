@@ -2,6 +2,7 @@
 
 tar xjf $CBS_ARCHIVES/boost_1_74_0.tar.bz2
 cd boost_1_74_0
+patch -p1 < $CBS_PATCHES/boost-macos-warning.patch
 ./bootstrap.sh --without-icu --without-libraries=context --without-libraries=python --without-libraries=mpi 
 echo "using darwin : : g++ : <cxxflags>\"-isysroot $CBS_MACOSX_SDK\" <linkflags>\"-isysroot $CBS_MACOSX_SDK\" : ;" > user-config.jam
 
