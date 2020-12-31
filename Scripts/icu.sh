@@ -3,7 +3,7 @@
 set -e
 
 if [ "$CBS_CLANG_ARCH" == "arm64" ]; then
-    cross_build="--with-cross-build=$CBS_BASE/Build/x86_64/icu/source"
+    cross_build="--with-cross-build=$CBS_BASE/Build/x86_64/11.0/icu/source"
 fi
 
 tar xJf $CBS_ARCHIVES/icu4c-52_2-src.tgz
