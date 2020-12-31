@@ -12,15 +12,11 @@ $CBS_BASE/clean
 # pkg-config -> glib
 # glib -> gettext ffi 
 # glibmm -> sigc++
-# gtk -> atk pango cairo gdk-pixbuf
 # pango -> harfbuzz cairo freetype fontconfig
 # cairo -> pixman png
 # gdk-pixbuf -> tiff iconv jpeg
-# gtkmm -> pangomm atkmm
 # pangomm -> cairomm
-# gnomecanvas -> intltool art
 # harfbuzz -> freetype
-# jack -> db
 
 export CBS_ARCHIVES=$CBS_BASE/Archives
 
