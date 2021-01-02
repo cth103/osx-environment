@@ -23,6 +23,7 @@ export CBS_ARCHIVES=$CBS_BASE/Archives
 ./build_one pkg-config x86_64-10.9
 unzip $CBS_ARCHIVES/ninja-mac.zip
 mv ninja x86_64/10.9/bin
+tar xzf $CBS_ARCHIVES/meson-0.56.0.tar.gz
 
 # Packages in dependency order
 

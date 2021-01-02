@@ -69,6 +69,7 @@ dl http://apache.mirror.iphh.net//xerces/c/3/sources xerces-c-3.2.3.tar.xz
 dl https://github.com/nanomsg/nanomsg/archive nanomsg-1.1.5.tar.gz
 dl https://github.com/ninja-build/ninja/releases/download/v1.10.1 ninja-mac.zip
 dl https://zlib.net zlib-1.2.11.tar.gz
+dl https://github.com/mesonbuild/meson/releases/download/0.56.0 meson-0.56.0.tar.gz
 
 git clone https://code.videolan.org/videolan/x264.git
 git -C x264 checkout 4121277b40a667665d4eea1726aefdc55d12d110
