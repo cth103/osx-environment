@@ -32,7 +32,7 @@ errors=0
 # Some packages (e.g. glib with glib-genmarshal) require native tools
 # (that they build) as part of the build process, so we need to build
 # the build host's version first.
-for v in x86_64-10.9 x86_64-11.0 arm64; do
+for v in x86_64-10.9 arm64; do
 
   export CBS_VARIANT=$v
   if [ "$VARIANT" == "" -o "$VARIANT" == "$CBS_VARIANT" ]; then
