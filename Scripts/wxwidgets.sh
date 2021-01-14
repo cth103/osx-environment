@@ -1,10 +1,7 @@
 #!/bin/bash -e
 
-tar xjf $CBS_ARCHIVES/wxWidgets-3.0.4.tar.bz2
-cd wxWidgets-3.0.4
-patch -p1 < $CBS_PATCHES/wxwidgets-ru-advanced.patch
-patch -p0 < $CBS_PATCHES/wxwidgets-osx-zorder.patch
-patch -p0 < $CBS_PATCHES/wxwidgets-checkbox-colours.patch
+tar xjf $CBS_ARCHIVES/wxWidgets-3.1.4.tar.bz2
+cd wxWidgets-3.1.4
 patch -p0 < $CBS_PATCHES/wxwidgets-host-suffix.patch
 # XCode 12.2's install_name_tool doesn't do the "right thing" when given a symlink;
 # it copies the file so the symlink is lost.  This screws up linking as the same
@@ -14,7 +11,7 @@ patch -p0 < $CBS_PATCHES/wxwidgets-change-install-names.patch
 mkdir build-optimised
 cd build-optimised
 
-CPPFLAGS="-I$CBS_ROOT/include" LDFLAGS="-L$CBS_ROOT/lib" \
+CPPFLAGS="-I$CBS_ROOT/include" LDFLAGS="-L$CBS_ROOT/lib -lz" \
   ../configure --prefix=$CBS_ROOT --disable-no_rtti --enable-exceptions --with-osx_cocoa --enable-prefseditor \
   --with-macosx-version-min=$CBS_MACOSX_DEPLOYMENT --with-macosx-sdk=$CBS_MACOSX_SDK \
   --enable-universal-binary=$CBS_CLANG_ARCH --build=$CBS_BUILD_TRIPLE --host=$CBS_HOST_TRIPLE
