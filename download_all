@@ -71,6 +71,7 @@ dl https://github.com/ninja-build/ninja/releases/download/v1.10.1 ninja-mac.zip
 dl https://zlib.net zlib-1.2.11.tar.gz
 dl https://github.com/mesonbuild/meson/releases/download/0.56.0 meson-0.56.0.tar.gz
 
-git clone https://code.videolan.org/videolan/x264.git
+rm -rf x264
+git clone git://git.carlh.net/git/x264.git
 git -C x264 checkout 4121277b40a667665d4eea1726aefdc55d12d110
-tar c x264 | bzip2 -f -9 > x264.tar.bz2
+tar c x264 | bzip2 -f -9 > x264-4121277.tar.bz2

@@ -1,6 +1,6 @@
 #!/bin/bash -e
 
-tar xjf $CBS_ARCHIVES/x264.tar.bz2
+tar xjf $CBS_ARCHIVES/x264-4121277.tar.bz2
 cd x264
 if [ "$CBS_VARIANT" == "32" ]; then
   host="--host=i386-apple-darwin"
