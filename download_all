@@ -55,7 +55,6 @@ dl https://imagemagick.org/download/releases/ImageMagick-7.0.10-31.tar.xz ImageM
 dl https://www.aleksey.com/xmlsec/download xmlsec1-1.2.31.tar.gz
 dl http://ftp.gnome.org/pub/gnome/sources/glib/2.66 glib-2.66.4.tar.xz
 dl https://github.com/libsigcplusplus/libsigcplusplus/releases/download/2.10.6 libsigc++-2.10.6.tar.xz
-dl https://github.com/wxWidgets/wxWidgets/releases/download/v3.1.4 wxWidgets-3.1.4.tar.bz2
 dl http://cairographics.org/releases pixman-0.32.2.tar.gz
 dl https://download.gnome.org/sources/libxml++/2.42/ libxml++-2.42.0.tar.xz
 dl http://ftp.gnome.org/pub/GNOME/sources/pangomm/2.42 pangomm-2.42.2.tar.xz
@@ -75,3 +74,11 @@ rm -rf x264
 git clone git://git.carlh.net/git/x264.git
 git -C x264 checkout 4121277b40a667665d4eea1726aefdc55d12d110
 tar c x264 | bzip2 -f -9 > x264-4121277.tar.bz2
+
+rm -rf wxWidgets
+git clone git://git.carlh.net/git/wxWidgets.git
+pushd wxWidgets
+git submodule update --init --recursive
+git checkout 1db3751235b251ba5beadd04bccf00065ec8388c
+popd
+tar c wxWidgets | bzip2 -f -9 > wxWidgets-1db3751.tar.bz2
