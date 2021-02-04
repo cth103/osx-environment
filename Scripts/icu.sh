@@ -6,7 +6,7 @@ if [ "$CBS_CLANG_ARCH" == "arm64" ]; then
     cross_build="--with-cross-build=$CBS_BASE/Build/x86_64/icu/source"
 fi
 
-tar xJf $CBS_ARCHIVES/icu4c-52_2-src.tgz
+tar xJf $CBS_ARCHIVES/icu4c-68_2-src.tgz
 cd icu/source
 PATH=$PATH:$CBS_BUILD_BIN CC=$CBS_CC CFLAGS="$CBS_OSX_FLAGS" CXXFLAGS="$CBS_OSX_FLAGS" \
     CPPFLAGS="-I$CBS_ROOT/include -L$CBS_ROOT/lib" \
