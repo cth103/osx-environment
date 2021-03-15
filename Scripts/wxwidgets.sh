@@ -11,9 +11,11 @@ patch -p0 < $CBS_PATCHES/wxwidgets-change-install-names.patch
 mkdir build-optimised
 cd build-optimised
 
+export PATH=$PATH:$CBS_BUILD_BIN
 CPPFLAGS="-I$CBS_ROOT/include" LDFLAGS="-L$CBS_ROOT/lib -lz" \
   ../configure --prefix=$CBS_ROOT --disable-no_rtti --enable-exceptions --with-osx_cocoa --enable-prefseditor \
   --with-macosx-version-min=$CBS_MACOSX_DEPLOYMENT --with-macosx-sdk=$CBS_MACOSX_SDK \
   --enable-macosx-arch=$CBS_CLANG_ARCH --build=$CBS_BUILD_TRIPLE --host=$CBS_HOST_TRIPLE
-PATH=$PATH:$CBS_BUILD_BIN make $CBS_PARALLEL
+make $CBS_PARALLEL
+make -C ../locale allmo
 make install
