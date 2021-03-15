@@ -15,5 +15,5 @@ CPPFLAGS="-I$CBS_ROOT/include" LDFLAGS="-L$CBS_ROOT/lib -lz" \
   ../configure --prefix=$CBS_ROOT --disable-no_rtti --enable-exceptions --with-osx_cocoa --enable-prefseditor \
   --with-macosx-version-min=$CBS_MACOSX_DEPLOYMENT --with-macosx-sdk=$CBS_MACOSX_SDK \
   --enable-macosx-arch=$CBS_CLANG_ARCH --build=$CBS_BUILD_TRIPLE --host=$CBS_HOST_TRIPLE
-make $CBS_PARALLEL
+PATH=$PATH:$CBS_BUILD_BIN make $CBS_PARALLEL
 make install
