@@ -8,10 +8,10 @@
 
 set -e
 
-tar xJf $CBS_ARCHIVES/libzip-1.4.0.tar.xz
+tar xJf $CBS_ARCHIVES/libzip-1.7.3.tar.xz
 mkdir -p libzip-build
 cd libzip-build
-CMAKE_OSX_ARCHITECTURES="$CBS_MACOSX_ARCH" $CBS_CMAKE ../libzip-1.4.0 \
+CMAKE_OSX_ARCHITECTURES="$CBS_CLANG_ARCH" $CBS_CMAKE ../libzip-1.7.3 \
    -DCMAKE_INSTALL_PREFIX=$CBS_ROOT -DCMAKE_OSX_SYSROOT=$CBS_MACOSX_SDK -DBUILD_SHARED_LIBS=FALSE
 make $CBS_PARALLEL
 make install

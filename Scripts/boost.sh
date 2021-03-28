@@ -2,16 +2,30 @@
 
 tar xjf $CBS_ARCHIVES/boost_1_74_0.tar.bz2
 cd boost_1_74_0
-./bootstrap.sh --without-icu --without-libraries=context --without-libraries=python --without-libraries=mpi 
-echo "using darwin : : g++ : <cxxflags>\"-isysroot $CBS_MACOSX_SDK\" <linkflags>\"-isysroot $CBS_MACOSX_SDK\" : ;" > user-config.jam
+patch -p1 < $CBS_PATCHES/boost-macos-warning.patch
+pushd tools/build
+patch -p1 < $CBS_PATCHES/boost-arm64.patch
+popd
 
-if [ "$CBS_MACOSX_ARCH" == "i386" ]; then
-  am=32
+./bootstrap.sh --without-icu --without-libraries=context,python,mpi,fiber,coroutine,container
+
+if [ "$CBS_CLANG_ARCH" == "x86_64" ]; then
+  short_arch=x86
+  long_arch=x86_64
 else
-  am=64
+  short_arch=arm
+  long_arch=arm64
 fi
 
-./b2 --prefix=$CBS_ROOT $CBS_PARALLEL --user-config=user-config.jam \
-    architecture=x86 address-model=$am pch=off \
-    install
+cat <<EOF > user-config.jam
+using darwin :
+: clang++ 
+: <address-model>$short_arch
+  <architecture>$long_arch
+  <toolset>clang
+;
+EOF
 
+./b2 --prefix=$CBS_ROOT $CBS_PARALLEL --user-config=user-config.jam install threading=multi \
+  cxxflags="-std=c++14 -stdlib=libc++ $CBS_OSX_FLAGS" \
+  linkflags="-stdlib=libc++ $CBS_OSX_FLAGS"

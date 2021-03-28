@@ -2,11 +2,24 @@
 
 set -e
 
-tar xJf $CBS_ARCHIVES/pango-1.38.1.tar.xz
-cd pango-1.38.1
-PATH=$PATH:$CBS_ROOT/bin CC=$CBS_CC CFLAGS="$CBS_OSX_FLAGS" CPPFLAGS="-I$CBS_ROOT/include -L$CBS_ROOT/lib" \
-    CXXFLAGS="$CBS_OSX_FLAGS" LDFLAGS="$CBS_OSX_FLAGS -L$CBS_ROOT/lib" \
-    ./configure --disable-modular-tests --prefix=$CBS_ROOT --disable-dependency-tracking --with-included-modules=yes
-PATH=$PATH:$CBS_ROOT/bin make $CBS_PARALLEL
-make install
+tar xJf $CBS_ARCHIVES/pango-1.48.0.tar.xz
+cd pango-1.48.0
+
+if [ "$CBS_CLANG_ARCH" == "arm64" ]; then
+  cat > cross_file.txt <<EOF
+[host_machine]
+system = 'darwin'
+cpu_family = 'aarch64'
+cpu = 'arm'
+endian = 'little'
+[binaries]
+pkgconfig = 'pkg-config'
+EOF
+  cross_file="--cross-file cross_file.txt"
+fi
+
+PATH=$PATH:$CBS_BUILD_BIN CC=$CBS_CC CXX=$CBS_CXX CFLAGS="$CBS_OSX_FLAGS" CPPFLAGS="-I$CBS_ROOT/include -L$CBS_ROOT/lib" \
+    CXXFLAGS="$CBS_OSX_FLAGS -std=c++11" LDFLAGS="$CBS_OSX_FLAGS -L$CBS_ROOT/lib" \
+    $MESON setup builddir $cross_file --prefix=$CBS_ROOT
+PATH=$PATH:$CBS_BUILD_BIN $CBS_BUILD_BIN/ninja -C builddir install
 

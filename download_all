@@ -28,42 +28,57 @@ mkdir -p Archives
 cd Archives
 
 dl http://www.mega-nerd.com/libsndfile/files libsndfile-1.0.25.tar.gz
-dl https://libzip.org/download libzip-1.4.0.tar.xz
+dl https://libzip.org/download libzip-1.7.3.tar.xz
 dl https://curl.haxx.se/download curl-7.32.0.tar.bz2
-dl http://ftp.gnome.org/pub/GNOME/sources/glibmm/2.38 glibmm-2.38.1.tar.xz
-dl http://sourceforge.net/projects/boost/files/boost/1.74.0 boost_1_74_0.tar.bz2
-dl http://cairographics.org/releases cairo-1.12.16.tar.xz
-dl http://cairographics.org/releases cairomm-1.10.0.tar.gz
-dl http://sourceforge.net/projects/expat/files/expat/2.1.0 expat-2.1.0.tar.gz
-dl ftp://sourceware.org/pub/libffi libffi-3.0.11.tar.gz
+dl https://download.gnome.org/sources/glibmm/2.58 glibmm-2.58.1.tar.xz
+dl https://dl.bintray.com/boostorg/release/1.74.0/source boost_1_74_0.tar.bz2
+dl http://cairographics.org/releases cairo-1.16.0.tar.xz
+dl http://cairographics.org/releases cairomm-1.14.2.tar.xz
+dl https://github.com/libexpat/libexpat/releases/download/R_2_2_10 expat-2.2.10.tar.xz
+dl ftp://sourceware.org/pub/libffi libffi-3.3.tar.gz
 dl http://downloads.xiph.org/releases/flac flac-1.3.3.tar.xz
-dl http://www.freedesktop.org/software/fontconfig/release fontconfig-2.10.91.tar.bz2
-dl http://download.savannah.gnu.org/releases/freetype freetype-2.4.10.tar.gz
+dl http://download.savannah.gnu.org/releases/freetype freetype-2.10.4.tar.xz
+dl http://www.freedesktop.org/software/fontconfig/release fontconfig-2.13.93.tar.xz
 dl https://ftp.gnu.org/pub/gnu/gettext gettext-0.20.1.tar.gz
-dl http://www.freedesktop.org/software/harfbuzz/release harfbuzz-0.9.42.tar.bz2
+dl http://www.freedesktop.org/software/harfbuzz/release harfbuzz-2.7.2.tar.xz
 dl http://www.ijg.org/files jpegsrc.v8d.tar.gz
 dl http://downloads.xiph.org/releases/ogg libogg-1.3.1.tar.gz
-dl https://www.libssh.org/files/0.7 libssh-0.7.4.tar.xz
+dl https://www.libssh.org/files/0.9 libssh-0.9.5.tar.xz
 dl http://ftpmirror.gnu.org/libtool libtool-2.4.2.tar.gz
-dl http://ftp.gnome.org/pub/GNOME/sources/pango/1.38 pango-1.38.1.tar.xz
+dl https://download.gnome.org/sources/pango/1.48 pango-1.48.0.tar.xz
 dl http://download.osgeo.org/libtiff tiff-4.0.10.tar.gz
 dl http://downloads.sourceforge.net/project/libpng/libpng15/older-releases/1.5.13 libpng-1.5.13.tar.xz
-dl http://download.savannah.gnu.org/releases/freetype freetype-2.4.10.tar.gz
+dl http://download.savannah.gnu.org/releases/freetype freetype-2.10.4.tar.xz
 dl http://xmlsoft.org/sources libxml2-2.9.1.tar.gz
 dl http://xmlsoft.org/sources libxslt-1.1.28.tar.gz
-dl http://downloads.sourceforge.net/project/imagemagick/old-sources/6.x/6.7 ImageMagick-6.7.7-10.tar.gz
-dl https://www.aleksey.com/xmlsec/download/old xmlsec1-1.2.19.tar.gz
-dl http://ftp.gnome.org/pub/gnome/sources/glib/2.40 glib-2.40.0.tar.xz
-dl http://ftp.gnome.org/pub/GNOME/sources/libsigc++/2.4 libsigc++-2.4.1.tar.xz
-dl https://github.com/wxWidgets/wxWidgets/releases/download/v3.0.4 wxWidgets-3.0.4.tar.bz2
+dl https://imagemagick.org/download/releases/ImageMagick-7.0.10-31.tar.xz ImageMagick-7.0.10-31.tar.xz
+dl https://www.aleksey.com/xmlsec/download xmlsec1-1.2.31.tar.gz
+dl http://ftp.gnome.org/pub/gnome/sources/glib/2.66 glib-2.66.4.tar.xz
+dl https://github.com/libsigcplusplus/libsigcplusplus/releases/download/2.10.6 libsigc++-2.10.6.tar.xz
 dl http://cairographics.org/releases pixman-0.32.2.tar.gz
-dl http://ftp.gnome.org/pub/GNOME/sources/libxml++/2.34 libxml++-2.34.2.tar.xz
-dl http://ftp.gnome.org/pub/GNOME/sources/pangomm/2.28 pangomm-2.28.4.tar.xz
+dl https://download.gnome.org/sources/libxml++/2.42/ libxml++-2.42.0.tar.xz
+dl http://ftp.gnome.org/pub/GNOME/sources/pangomm/2.42 pangomm-2.42.2.tar.xz
 dl http://downloads.xiph.org/releases/vorbis libvorbis-1.3.5.tar.xz
-dl https://pkg-config.freedesktop.org/releases pkg-config-0.29.1.tar.gz
-dl https://www.openssl.org/source openssl-1.0.2n.tar.gz
-dl https://download.videolan.org/pub/videolan/x264/snapshots x264-snapshot-20191022-2245-stable.tar.bz2
-dl https://github.com/unicode-org/icu/releases/download/release-52-2 icu4c-52_2-src.tgz
-dl https://ftp.gnu.org/gnu/nettle nettle-3.2.tar.gz
+dl https://pkg-config.freedesktop.org/releases pkg-config-0.29.2.tar.gz
+dl https://www.openssl.org/source openssl-1.1.1h.tar.gz
+dl https://github.com/unicode-org/icu/releases/download/release-68-2 icu4c-68_2-src.tgz
+dl https://ftp.gnu.org/gnu/nettle nettle-3.6.tar.gz
 dl http://www.mega-nerd.com/SRC libsamplerate-0.1.8.tar.gz
-dl http://apache.mirror.iphh.net//xerces/c/3/sources xerces-c-3.2.2.tar.bz2
+dl http://apache.mirror.iphh.net//xerces/c/3/sources xerces-c-3.2.3.tar.xz
+dl https://github.com/nanomsg/nanomsg/archive nanomsg-1.1.5.tar.gz
+dl https://github.com/ninja-build/ninja/releases/download/v1.10.1 ninja-mac.zip
+dl https://zlib.net zlib-1.2.11.tar.gz
+dl https://github.com/mesonbuild/meson/releases/download/0.56.0 meson-0.56.0.tar.gz
+
+rm -rf x264
+git clone git://git.carlh.net/git/x264.git
+git -C x264 checkout 4121277b40a667665d4eea1726aefdc55d12d110
+tar c x264 | bzip2 -f -9 > x264-4121277.tar.bz2
+
+rm -rf wxWidgets
+git clone git://git.carlh.net/git/wxWidgets.git
+pushd wxWidgets
+git submodule update --init --recursive
+git checkout 1db3751235b251ba5beadd04bccf00065ec8388c
+popd
+tar c wxWidgets | bzip2 -f -9 > wxWidgets-1db3751.tar.bz2

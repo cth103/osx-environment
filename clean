@@ -11,4 +11,5 @@ for v in $CBS_BASE/Variants/*; do
   echo "Removing installs for `basename $v`"
   rm -rf $CBS_BASE/`basename $v`
 done
+rm -rf meson-*
 

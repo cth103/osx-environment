@@ -1,9 +1,10 @@
 *~
-32/
-64/
+arm64
+x86_64
 Archives
 Build
 Log
 Repos
 .*.swp
 .DS_Store
+meson-*

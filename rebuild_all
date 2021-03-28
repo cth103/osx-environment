@@ -12,25 +12,28 @@ $CBS_BASE/clean
 # pkg-config -> glib
 # glib -> gettext ffi 
 # glibmm -> sigc++
-# gtk -> atk pango cairo gdk-pixbuf
 # pango -> harfbuzz cairo freetype fontconfig
 # cairo -> pixman png
 # gdk-pixbuf -> tiff iconv jpeg
-# gtkmm -> pangomm atkmm
 # pangomm -> cairomm
-# gnomecanvas -> intltool art
 # harfbuzz -> freetype
-# jack -> db
+
+export CBS_ARCHIVES=$CBS_BASE/Archives
+
+./build_one pkg-config x86_64
+unzip $CBS_ARCHIVES/ninja-mac.zip
+mv ninja x86_64/bin
+tar xzf $CBS_ARCHIVES/meson-0.56.0.tar.gz
 
 # Packages in dependency order
 
 # Basics and DCP-o-matic
-builds="zip curl jpeg tiff png expat freetype pkg-config fontconfig xml2 xslt "
+builds="zlib zip curl jpeg tiff png expat freetype fontconfig xml2 xslt "
 builds="$builds ogg vorbis flac"
-builds="$builds boost sndfile libtool imagemagick ssh openssl xmlsec x264"
+builds="$builds boost sndfile libtool openssl ssh xmlsec x264"
 builds="$builds ffi gettext glib sigc++ glibmm xml++ wxwidgets"
 builds="$builds pixman cairo cairomm harfbuzz pango pangomm"
-builds="$builds icu nettle samplerate xerces"
+builds="$builds icu nettle samplerate xerces nanomsg"
 
 echo "Building: $builds"
 
