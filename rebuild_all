@@ -22,13 +22,13 @@ export CBS_ARCHIVES=$CBS_BASE/Archives
 
 ./build_one pkg-config x86_64
 unzip $CBS_ARCHIVES/ninja-mac.zip
-mv ninja x86_64/bin
+mv ninja x86_64/10.10/bin
 tar xzf $CBS_ARCHIVES/meson-0.56.0.tar.gz
 
 # Packages in dependency order
 
 # Basics and DCP-o-matic
-builds="zlib zip curl jpeg tiff png expat freetype fontconfig xml2 xslt "
+builds="zlib zip curl jpeg tiff png expat freetype fontconfig xml2 xslt"
 builds="$builds ogg vorbis flac"
 builds="$builds boost sndfile libtool openssl ssh xmlsec x264"
 builds="$builds ffi gettext glib sigc++ glibmm xml++ wxwidgets"

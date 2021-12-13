@@ -40,9 +40,9 @@ for v in x86_64 arm64; do
     source $CBS_BASE/tools.sh
     source $CBS_BASE/Variants/$CBS_VARIANT
 
-    export CBS_ROOT=$CBS_BASE/$CBS_CLANG_ARCH
-    export CBS_BUILD=$CBS_BASE/Build/$CBS_CLANG_ARCH
-    export CBS_BUILD_BIN=$CBS_BASE/x86_64/bin
+    export CBS_ROOT=$CBS_BASE/$CBS_CLANG_ARCH/$CBS_MACOSX_DEPLOYMENT
+    export CBS_BUILD=$CBS_BASE/Build/$CBS_CLANG_ARCH/$CBS_MACOSX_DEPLOYMENT
+    export CBS_BUILD_BIN=$CBS_BASE/x86_64/10.10/bin
     export PKG_CONFIG_LIBDIR=$CBS_ROOT/lib/pkgconfig
     export PKG_CONFIG_PATH=
 
