@@ -7,7 +7,7 @@ pushd tools/build
 patch -p1 < $CBS_PATCHES/boost-arm64.patch
 popd
 
-./bootstrap.sh --without-icu --without-libraries=context,python,mpi,fiber,coroutine,container
+CXX="clang -stdlib=libc++ -lc++" ./bootstrap.sh --without-icu --without-libraries=context,python,mpi,fiber,coroutine,container
 
 if [ "$CBS_CLANG_ARCH" == "x86_64" ]; then
   short_arch=x86
@@ -27,5 +27,5 @@ using darwin :
 EOF
 
 ./b2 --prefix=$CBS_ROOT $CBS_PARALLEL --user-config=user-config.jam install threading=multi \
-  cxxflags="-std=c++14 -stdlib=libc++ $CBS_OSX_FLAGS" \
-  linkflags="-stdlib=libc++ $CBS_OSX_FLAGS"
+  cxxflags="-std=c++14 $CBS_OSX_FLAGS" \
+  linkflags="$CBS_OSX_FLAGS"
