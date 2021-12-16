@@ -1,13 +1,22 @@
 #!/bin/bash -e
 
-tar xjf $CBS_ARCHIVES/wxWidgets-1db3751.tar.bz2
-cd wxWidgets
-patch -p0 < $CBS_PATCHES/wxwidgets-host-suffix.patch
-# XCode 12.2's install_name_tool doesn't do the "right thing" when given a symlink;
-# it copies the file so the symlink is lost.  This screws up linking as the same
-# library is linked multiple times.  See:
-# http://mac-os-forge.2317878.n4.nabble.com/install-name-tool-problem-with-symlinks-on-Xcode-12-2-td406984.html
-patch -p0 < $CBS_PATCHES/wxwidgets-change-install-names.patch
+extra_configure=""
+if [ "$CBS_MACOSX_DEPLOYMENT" == "10.8" ]; then
+  tar xjf $CBS_ARCHIVES/wxWidgets-3.0.5.tar.bz2
+  cd wxWidgets-3.0.5
+  patch -p0 < $CBS_PATCHES/wxwidgets-change-install-names_3.0.5.patch
+  extra_configure="--disable-precomp-headers"
+else
+  tar xjf $CBS_ARCHIVES/wxWidgets-1db3751.tar.bz2
+  cd wxWidgets
+  patch -p0 < $CBS_PATCHES/wxwidgets-host-suffix.patch
+  # XCode 12.2's install_name_tool doesn't do the "right thing" when given a symlink;
+  # it copies the file so the symlink is lost.  This screws up linking as the same
+  # library is linked multiple times.  See:
+  # http://mac-os-forge.2317878.n4.nabble.com/install-name-tool-problem-with-symlinks-on-Xcode-12-2-td406984.html
+  patch -p0 < $CBS_PATCHES/wxwidgets-change-install-names.patch
+fi
+
 mkdir build-optimised
 cd build-optimised
 
@@ -15,7 +24,8 @@ export PATH=$PATH:$CBS_BUILD_BIN
 CPPFLAGS="-I$CBS_ROOT/include" LDFLAGS="-L$CBS_ROOT/lib -lz" \
   ../configure --prefix=$CBS_ROOT --disable-no_rtti --enable-exceptions --with-osx_cocoa --enable-prefseditor \
   --with-macosx-version-min=$CBS_MACOSX_DEPLOYMENT --with-macosx-sdk=$CBS_MACOSX_SDK \
-  --enable-macosx-arch=$CBS_CLANG_ARCH --build=$CBS_BUILD_TRIPLE --host=$CBS_HOST_TRIPLE
+  --enable-macosx-arch=$CBS_CLANG_ARCH --build=$CBS_BUILD_TRIPLE --host=$CBS_HOST_TRIPLE \
+  $extra_configure
 make $CBS_PARALLEL
 make -C ../locale allmo
 make install
