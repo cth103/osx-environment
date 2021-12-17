@@ -1,11 +1,15 @@
 #!/bin/bash -e
 
 extra_configure=""
+extra_cppflags=""
+extra_ldflags=""
 if [ "$CBS_MACOSX_DEPLOYMENT" == "10.8" ]; then
   tar xjf $CBS_ARCHIVES/wxWidgets-3.0.5.tar.bz2
   cd wxWidgets-3.0.5
   patch -p0 < $CBS_PATCHES/wxwidgets-change-install-names_3.0.5.patch
   extra_configure="--disable-precomp-headers"
+  extra_cppflags="$CBS_OSX_FLAGS"
+  extra_ldflags="$CBS_OSX_FLAGS"
 else
   tar xjf $CBS_ARCHIVES/wxWidgets-1db3751.tar.bz2
   cd wxWidgets
@@ -21,7 +25,7 @@ mkdir build-optimised
 cd build-optimised
 
 export PATH=$PATH:$CBS_BUILD_BIN
-CPPFLAGS="-I$CBS_ROOT/include" LDFLAGS="-L$CBS_ROOT/lib -lz" \
+CPPFLAGS="-I$CBS_ROOT/include $extra_cppflags" LDFLAGS="-L$CBS_ROOT/lib $extra_ldflags -lz" \
   ../configure --prefix=$CBS_ROOT --disable-no_rtti --enable-exceptions --with-osx_cocoa --enable-prefseditor \
   --with-macosx-version-min=$CBS_MACOSX_DEPLOYMENT --with-macosx-sdk=$CBS_MACOSX_SDK \
   --enable-macosx-arch=$CBS_CLANG_ARCH --build=$CBS_BUILD_TRIPLE --host=$CBS_HOST_TRIPLE \
