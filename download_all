@@ -70,6 +70,7 @@ dl https://github.com/ninja-build/ninja/releases/download/v1.10.1 ninja-mac.zip
 dl https://zlib.net zlib-1.2.11.tar.gz
 dl https://github.com/mesonbuild/meson/releases/download/0.56.0 meson-0.56.0.tar.gz
 dl https://github.com/wxWidgets/wxWidgets/releases/download/v3.0.5 wxWidgets-3.0.5.tar.bz2
+dl https://code.videolan.org/videolan/dav1d/-/archive/0.9.2 dav1d-0.9.2.tar.bz2
 
 rm -rf x264
 git clone git://git.carlh.net/git/x264.git
