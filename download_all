@@ -38,7 +38,7 @@ dl https://github.com/libexpat/libexpat/releases/download/R_2_2_10 expat-2.2.10.
 dl ftp://sourceware.org/pub/libffi libffi-3.3.tar.gz
 dl http://downloads.xiph.org/releases/flac flac-1.3.3.tar.xz
 dl http://download.savannah.gnu.org/releases/freetype freetype-2.10.4.tar.xz
-dl http://www.freedesktop.org/software/fontconfig/release fontconfig-2.13.93.tar.xz
+dl http://www.freedesktop.org/software/fontconfig/release fontconfig-2.13.96.tar.xz
 dl https://ftp.gnu.org/pub/gnu/gettext gettext-0.20.1.tar.gz
 dl http://www.freedesktop.org/software/harfbuzz/release harfbuzz-2.7.2.tar.xz
 dl http://www.ijg.org/files jpegsrc.v8d.tar.gz
