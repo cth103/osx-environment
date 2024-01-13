@@ -1,9 +1,9 @@
 #!/bin/bash -e
 
-tar xzf $CBS_ARCHIVES/libsndfile-1.0.25.tar.gz
-cd libsndfile-1.0.25
-patch -p0 < $CBS_PATCHES/sndfile-unnecessary-include.patch
-patch -p0 < $CBS_PATCHES/sndfile-disable-examples.patch
+VERSION=1.2.2
+
+tar xJf $CBS_ARCHIVES/libsndfile-$VERSION.tar.xz
+cd libsndfile-$VERSION
 # From https://trac.macports.org/changeset/118290
 patch -p0 < $CBS_PATCHES/sndfile-link.patch
 CC=$CBS_CC CFLAGS="$CBS_OSX_FLAGS -I$CBS_ROOT/include" \
