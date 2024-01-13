@@ -34,7 +34,7 @@ dl https://download.gnome.org/sources/glibmm/2.58 glibmm-2.58.1.tar.xz
 dl https://dl.bintray.com/boostorg/release/1.74.0/source boost_1_74_0.tar.bz2
 dl http://cairographics.org/releases cairo-1.16.0.tar.xz
 dl http://cairographics.org/releases cairomm-1.14.2.tar.xz
-dl https://github.com/libexpat/libexpat/releases/download/R_2_2_10 expat-2.2.10.tar.xz
+dl https://github.com/libexpat/libexpat/releases/download/R_2_5_0 expat-2.5.0.tar.xz
 dl ftp://sourceware.org/pub/libffi libffi-3.3.tar.gz
 dl http://downloads.xiph.org/releases/flac flac-1.3.3.tar.xz
 dl http://download.savannah.gnu.org/releases/freetype freetype-2.10.4.tar.xz
