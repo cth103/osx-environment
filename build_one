@@ -23,6 +23,11 @@ PACKAGE=$1
 shift;
 VARIANT=$1
 
+if [ ! -f $CBS_BASE/Scripts/$PACKAGE.sh ]; then
+  echo "Unknown package $PACKAGE"
+  exit 1
+fi
+
 export CBS_ARCHIVES=$CBS_BASE/Archives
 export CBS_PATCHES=$CBS_BASE/Patches
 export CBS_REPOS=$CBS_BASE/Repos
