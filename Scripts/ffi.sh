@@ -1,7 +1,9 @@
 #!/bin/bash -e
 
-tar xzf $CBS_ARCHIVES/libffi-3.3.tar.gz
-cd libffi-3.3
+VERSION=3.4.4
+
+tar xzf $CBS_ARCHIVES/libffi-$VERSION.tar.gz
+cd libffi-$VERSION
 
 if [ "$CBS_CLANG_ARCH" == "arm64" ]; then
   host="aarch64-apple-darwin"
