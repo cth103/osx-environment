@@ -1,7 +1,9 @@
 #!/bin/bash -e
 
-tar xzf $CBS_ARCHIVES/zlib-1.2.11.tar.gz
-cd zlib-1.2.11
+VERSION=1.3
+
+tar xJf $CBS_ARCHIVES/zlib-$VERSION.tar.xz
+cd zlib-$VERSION
 CC=$CBS_CC CFLAGS="$CBS_OSX_FLAGS -I$CBS_ROOT/include" \
     LDFLAGS="$CBS_OSX_FLAGS" \
     ./configure --prefix=$CBS_ROOT
