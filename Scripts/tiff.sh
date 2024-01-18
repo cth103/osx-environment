@@ -1,7 +1,9 @@
 #!/bin/bash -e
 
-tar xzf $CBS_ARCHIVES/tiff-4.0.10.tar.gz
-cd tiff-4.0.10
+VERSION=4.6.0
+
+tar xzf $CBS_ARCHIVES/tiff-$VERSION.tar.xz
+cd tiff-$VERSION
 CFLAGS="-I$CBS_ROOT/include $CBS_OSX_FLAGS -L$CBS_ROOT/lib" \
     CXXFLAGS="-I$CBS_ROOT/include $CBS_OSX_FLAGS -L$CBS_ROOT/lib" \
     LDFLAGS="$CBS_OSX_FLAGS" \
