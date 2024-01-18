@@ -1,11 +1,11 @@
 #!/bin/bash -e
 
-tar xjf $CBS_ARCHIVES/boost_1_74_0.tar.bz2
-cd boost_1_74_0
-patch -p1 < $CBS_PATCHES/boost-macos-warning.patch
-pushd tools/build
-patch -p1 < $CBS_PATCHES/boost-arm64.patch
-popd
+VERSION=1_84_0
+
+tar xjf $CBS_ARCHIVES/boost_$VERSION.tar.bz2
+cd boost_$VERSION
+
+patch -p1 < $CBS_PATCHES/boost-10.8.patch
 
 CXX="clang -stdlib=libc++ -lc++" ./bootstrap.sh --without-icu --without-libraries=context,python,mpi,fiber,coroutine,container
 
@@ -27,5 +27,6 @@ using darwin :
 EOF
 
 ./b2 --prefix=$CBS_ROOT $CBS_PARALLEL --user-config=user-config.jam install threading=multi \
+  cflags="$CBS_OSX_FLAGS" \
   cxxflags="-std=c++14 $CBS_OSX_FLAGS" \
   linkflags="$CBS_OSX_FLAGS"
