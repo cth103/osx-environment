@@ -1,10 +1,10 @@
 #!/bin/bash -e
-
 set -e
 
-tar xzf $CBS_ARCHIVES/openssl-1.1.1h.tar.gz
-cd openssl-1.1.1h
-patch -p1 < $CBS_PATCHES/openssl-arm64.patch
+VERSION=3.2.0
+
+tar xzf $CBS_ARCHIVES/openssl-$VERSION.tar.gz
+cd openssl-$VERSION
 
 if [ "$CBS_VARIANT" == "32" ]; then
   arch="darwin-i386-cc"
