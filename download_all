@@ -50,7 +50,7 @@ dl http://download.osgeo.org/libtiff tiff-4.6.0.tar.xz
 dl http://downloads.sourceforge.net/project/libpng/libpng15/older-releases/1.6.40 libpng-1.6.40.tar.xz
 dl http://download.savannah.gnu.org/releases/freetype freetype-2.10.4.tar.xz
 dl http://xmlsoft.org/sources libxml2-2.12.3.tar.xz
-dl http://xmlsoft.org/sources libxslt-1.1.28.tar.gz
+dl http://xmlsoft.org/sources libxslt-1.1.39.tar.xz
 dl https://imagemagick.org/download/releases/ImageMagick-7.0.10-31.tar.xz ImageMagick-7.0.10-31.tar.xz
 dl https://www.aleksey.com/xmlsec/download xmlsec1-1.2.31.tar.gz
 dl http://ftp.gnome.org/pub/gnome/sources/glib/2.66 glib-2.66.4.tar.xz
