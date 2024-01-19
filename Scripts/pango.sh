@@ -1,9 +1,10 @@
 #!/bin/bash -e
-
 set -e
 
-tar xJf $CBS_ARCHIVES/pango-1.48.0.tar.xz
-cd pango-1.48.0
+VERSION=1.51.0
+
+tar xJf $CBS_ARCHIVES/pango-$VERSION.tar.xz
+cd pango-$VERSION
 
 if [ "$CBS_CLANG_ARCH" == "arm64" ]; then
   cat > cross_file.txt <<EOF
