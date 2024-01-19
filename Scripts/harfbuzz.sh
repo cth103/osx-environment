@@ -1,9 +1,10 @@
 #!/bin/bash -e
-
 set -e
 
-tar xjf $CBS_ARCHIVES/harfbuzz-2.7.2.tar.xz
-cd harfbuzz-2.7.2
+VERSION=8.3.0
+
+tar xJf $CBS_ARCHIVES/harfbuzz-$VERSION.tar.xz
+cd harfbuzz-$VERSION
 
 if [ "$CBS_CLANG_ARCH" == "arm64" ]; then
   cat > cross_file.txt <<EOF
