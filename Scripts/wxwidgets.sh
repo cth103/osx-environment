@@ -11,8 +11,9 @@ if [ "$CBS_MACOSX_DEPLOYMENT" == "10.8" ]; then
   extra_cppflags="$CBS_OSX_FLAGS"
   extra_ldflags="$CBS_OSX_FLAGS"
 else
-  tar xjf $CBS_ARCHIVES/wxWidgets-1db3751.tar.bz2
-  cd wxWidgets
+  VERSION=3.2.4
+  tar xjf $CBS_ARCHIVES/wxWidgets-$VERSION.tar.bz2
+  cd wxWidgets-$VERSION
   patch -p0 < $CBS_PATCHES/wxwidgets-host-suffix.patch
   # XCode 12.2's install_name_tool doesn't do the "right thing" when given a symlink;
   # it copies the file so the symlink is lost.  This screws up linking as the same
