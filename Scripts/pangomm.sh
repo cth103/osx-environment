@@ -1,12 +1,13 @@
 #!/bin/bash -e
-
 set -e
 
-tar xJf $CBS_ARCHIVES/pangomm-2.42.2.tar.xz
-cd pangomm-2.42.2
+VERSION=2.46.2
+
+tar xJf $CBS_ARCHIVES/pangomm-$VERSION.tar.xz
+cd pangomm-$VERSION
 
 sed -i '' "9i\\
-dirs: \'$CBS_ROOT/lib\'
+  dirs: \'$CBS_ROOT/lib\',
 " tools/extra_defs_gen/meson.build
 
 if [ "$CBS_CLANG_ARCH" == "arm64" ]; then
