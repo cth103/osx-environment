@@ -25,7 +25,7 @@ export CBS_ARCHIVES=$CBS_BASE/Archives
 unzip $CBS_ARCHIVES/ninja-mac.zip
 cp ninja x86_64/10.10/bin
 mv ninja x86_64/10.8/bin
-tar xzf $CBS_ARCHIVES/meson-0.56.0.tar.gz
+tar xzf $CBS_ARCHIVES/meson-1.3.1.tar.gz
 
 # Packages in dependency order
 
