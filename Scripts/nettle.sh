@@ -1,11 +1,13 @@
 #!/bin/bash -e
 
+VERSION=3.9.1
+
 if [ "$CBS_CLANG_ARCH" == "arm64" ]; then
   assembler="--disable-assembler"
 fi
 
-tar xzf $CBS_ARCHIVES/nettle-3.6.tar.gz
-cd nettle-3.6
+tar xzf $CBS_ARCHIVES/nettle-$VERSION.tar.gz
+cd nettle-$VERSION
 CFLAGS="-O2 $CBS_OSX_FLAGS -I$CBS_ROOT/include -L$CBS_ROOT/lib" \
    LDFLAGS="$CBS_OSX_FLAGS" \
    CC_FOR_BUILD="clang -Wno-implicit-function-declaration" \
