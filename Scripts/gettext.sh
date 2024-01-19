@@ -1,7 +1,9 @@
 #!/bin/bash -e
 
-tar xzf $CBS_ARCHIVES/gettext-0.20.1.tar.gz
-cd gettext-0.20.1
+VERSION=0.22.4
+
+tar xzf $CBS_ARCHIVES/gettext-$VERSION.tar.gz
+cd gettext-$VERSION
 CC=$CBS_CC CFLAGS="$CBS_OSX_FLAGS -O2 -I$CBS_ROOT/include" \
     CXXFLAGS="$CBS_OSX_FLAGS -O2 -I$CBS_ROOT/include" \
     LDFLAGS="$CBS_OSX_FLAGS" \
