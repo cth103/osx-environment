@@ -11,6 +11,9 @@ set -e
 VERSION=1.10.1
 
 tar xJf $CBS_ARCHIVES/libzip-$VERSION.tar.xz
+cd libzip-$VERSION
+patch -p1 < $CBS_PATCHES/libzip.patch
+cd ..
 mkdir -p libzip-build
 cd libzip-build
 CMAKE_OSX_ARCHITECTURES="$CBS_CLANG_ARCH" $CBS_CMAKE ../libzip-$VERSION \
