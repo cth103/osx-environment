@@ -1,8 +1,9 @@
 #!/bin/bash -e
 
-# cairomm-1.4.2 requires sigc++ 2.x
-tar xJf $CBS_ARCHIVES/libsigc++-2.10.6.tar.xz
-cd libsigc++-2.10.6
+VERSION=3.6.0
+
+tar xJf $CBS_ARCHIVES/libsigc++-$VERSION.tar.xz
+cd libsigc++-$VERSION
 
 cross=""
 if [ "$CBS_CLANG_ARCH" == "arm64" ]; then
@@ -17,7 +18,6 @@ cmake = 'cmake'
 EOF
     cross="--cross-file cross_file.txt"
 fi
-
 
 PATH=$PATH:$CBS_BUILD_BIN CC=$CBS_CC CXX=$CBS_CXX CFLAGS="$CBS_OSX_FLAGS" CPPFLAGS="-I$CBS_ROOT/include -L$CBS_ROOT/lib" \
     CXXFLAGS="$CBS_OSX_FLAGS" LDFLAGS="$CBS_OSX_FLAGS -L$CBS_ROOT/lib" \

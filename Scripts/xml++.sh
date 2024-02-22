@@ -1,7 +1,9 @@
 #!/bin/bash -e
 
-tar xJf $CBS_ARCHIVES/libxml++-2.42.0.tar.xz
-cd libxml++-2.42.0
+VERSION=4.0.3
+
+tar xJf $CBS_ARCHIVES/libxml++-$VERSION.tar.xz
+cd libxml++-$VERSION
 
 if [ "$CBS_CLANG_ARCH" == "arm64" ]; then
   cat > cross_file.txt <<EOF

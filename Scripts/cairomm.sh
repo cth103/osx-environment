@@ -1,9 +1,10 @@
 #!/bin/bash -e
-
 set -e
 
-tar xJf $CBS_ARCHIVES/cairomm-1.14.2.tar.xz
-cd cairomm-1.14.2
+VERSION=1.18.0
+
+tar xJf $CBS_ARCHIVES/cairomm-$VERSION.tar.xz
+cd cairomm-$VERSION
 
 if [ "$CBS_CLANG_ARCH" == "arm64" ]; then
   cat > cross_file.txt <<EOF
