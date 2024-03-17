@@ -9,7 +9,7 @@ echo "Removing $CBS_BASE/Log and $CBS_BASE/Build"
 rm -rf $CBS_BASE/Log $CBS_BASE/Build
 for v in $CBS_BASE/Variants/*; do
   echo "Removing installs for `basename $v`"
-  rm -rf $CBS_BASE/`basename $v`
+  rm -rf $CBS_BASE/`basename $v | sed -e "s/-.*//"`
 done
 rm -rf meson-*
 
