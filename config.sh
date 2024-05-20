@@ -6,4 +6,6 @@ export CBS_PARALLEL="-j4"
 export CBS_MACOSX_SDK_VERSION=11.0
 export CBS_MACOSX_SDK_PREFIX=/Users/ci/SDK
 export CBS_CMAKE="cmake"
+# Could be x86_64 or arm
+export CBS_BUILD_ARCH=x86_64
 
