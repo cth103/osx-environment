@@ -32,6 +32,8 @@ export CBS_ARCHIVES=$CBS_BASE/Archives
 export CBS_PATCHES=$CBS_BASE/Patches
 export CBS_REPOS=$CBS_BASE/Repos
 
+export PATH=$(echo $PATH | sed -e "s@/opt/homebrew/bin:@@")
+
 errors=0
 
 # Some packages (e.g. glib with glib-genmarshal) require native tools
