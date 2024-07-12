@@ -30,9 +30,9 @@ tar xzf $CBS_ARCHIVES/meson-1.3.1.tar.gz
 # Packages in dependency order
 
 # Basics and DCP-o-matic
-builds="zlib zip curl jpeg tiff png expat freetype fontconfig xml2 xslt"
+builds="zlib zip jpeg tiff png expat freetype fontconfig xml2 xslt"
 builds="$builds ogg vorbis flac"
-builds="$builds boost sndfile libtool openssl ssh xmlsec x264"
+builds="$builds boost sndfile libtool openssl ssh ssh2 curl xmlsec x264"
 builds="$builds ffi gettext glib sigc++ glibmm xml++ wxwidgets"
 builds="$builds pixman cairo cairomm harfbuzz pango pangomm"
 builds="$builds icu nettle samplerate xerces nanomsg dav1d sqlite"
