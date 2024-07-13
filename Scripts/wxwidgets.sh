@@ -8,7 +8,7 @@ if [ "$CBS_MACOSX_DEPLOYMENT" == "10.8" ]; then
   cd wxWidgets-3.0.5
   patch -p0 < $CBS_PATCHES/wxwidgets-change-install-names_3.0.5.patch
   extra_configure="--disable-precomp-headers"
-  extra_cppflags="$CBS_OSX_FLAGS"
+  extra_cppflags="$CBS_OSX_FLAGS -Wno-implicit-function-declaration"
   extra_ldflags="$CBS_OSX_FLAGS"
 else
   VERSION=3.2.8
