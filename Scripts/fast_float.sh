@@ -1,0 +1,12 @@
+#!/bin/bash -e
+
+VERSION=7.0.0
+
+tar xzf $CBS_ARCHIVES/fast_float-$VERSION.tar.gz
+cd fast_float-$VERSION
+CMAKE_OSX_ARCHITECTURES="$CBS_CLANG_ARCH" \
+  cmake . \
+  -DCMAKE_INSTALL_PREFIX=$CBS_ROOT \
+  -DCMAKE_OSX_SYSROOT=$CBS_MACOSX_SDK
+make $CBS_PARALLEL
+make install
