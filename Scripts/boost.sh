@@ -1,11 +1,14 @@
 #!/bin/bash -e
 
-VERSION=1_84_0
+if [ "$CBS_MACOSX_DEPLOYMENT" == "10.8" ]; then
+	# 1.84.0 causes DoM to crash on Mavericks (10.9): see #3018
+	VERSION=1_74_0
+else
+	VERSION=1_84_0
+fi
 
 tar xjf $CBS_ARCHIVES/boost_$VERSION.tar.bz2
 cd boost_$VERSION
-
-patch -p1 < $CBS_PATCHES/boost-10.8.patch
 
 CXX="clang -stdlib=libc++ -lc++" ./bootstrap.sh --without-icu --without-libraries=context,python,mpi,fiber,coroutine,container
 
