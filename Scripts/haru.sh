@@ -1,0 +1,9 @@
+#!/bin/bash -e
+
+VERSION=2.4.5
+
+tar xzf $CBS_ARCHIVES/libharu-$VERSION.tar.gz
+cd libharu-$VERSION
+CMAKE_OSX_ARCHITECTURES="$CBS_CLANG_ARCH" cmake . -DCMAKE_INSTALL_PREFIX=$CBS_ROOT -DCMAKE_OSX_SYSROOT="$CBS_MACOSX_SDK"
+make $CBS_PARALLEL
+make install
