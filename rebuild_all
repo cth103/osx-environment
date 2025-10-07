@@ -35,7 +35,7 @@ builds="$builds ogg vorbis flac"
 builds="$builds boost sndfile libtool openssl ssh ssh2 curl xmlsec x264"
 builds="$builds ffi gettext glib sigc++ glibmm xml++ wxwidgets"
 builds="$builds pixman cairo cairomm harfbuzz pango pangomm"
-builds="$builds icu nettle samplerate xerces nanomsg dav1d sqlite"
+builds="$builds icu nettle samplerate xerces nanomsg dav1d"
 builds="$builds fmt fast_float"
 
 echo "Building: $builds"
