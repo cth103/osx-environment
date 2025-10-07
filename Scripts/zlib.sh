@@ -1,6 +1,6 @@
 #!/bin/bash -e
 
-VERSION=1.3
+VERSION=1.3.1
 
 tar xJf $CBS_ARCHIVES/zlib-$VERSION.tar.xz
 cd zlib-$VERSION
