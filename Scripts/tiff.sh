@@ -1,6 +1,6 @@
 #!/bin/bash -e
 
-VERSION=4.6.0
+VERSION=4.7.1
 
 tar xzf $CBS_ARCHIVES/tiff-$VERSION.tar.xz
 cd tiff-$VERSION
