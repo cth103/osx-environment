@@ -8,7 +8,7 @@
 
 set -e
 
-VERSION=1.10.1
+VERSION=1.11.4
 
 tar xJf $CBS_ARCHIVES/libzip-$VERSION.tar.xz
 cd libzip-$VERSION
