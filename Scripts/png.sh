@@ -1,7 +1,7 @@
 #!/bin/bash -e
 set -e
 
-VERSION=1.6.40
+VERSION=1.6.50
 
 tar xJf $CBS_ARCHIVES/libpng-$VERSION.tar.xz
 cd libpng-$VERSION
