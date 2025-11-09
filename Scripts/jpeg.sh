@@ -1,6 +1,6 @@
 #!/bin/bash -e
 
-VERSION=9e
+VERSION=9f
 
 tar xzf $CBS_ARCHIVES/jpegsrc.v$VERSION.tar.gz
 cd jpeg-$VERSION
