@@ -29,7 +29,7 @@ dl expat-2.7.3.tar.xz
 dl libffi-3.4.4.tar.gz
 dl flac-1.4.3.tar.xz
 dl freetype-2.14.1.tar.xz
-dl fontconfig-2.15.0.tar.xz
+dl fontconfig-2.17.1.tar.xz
 dl gettext-0.22.4.tar.gz
 dl harfbuzz-8.3.0.tar.xz
 dl jpegsrc.v9f.tar.gz

@@ -1,6 +1,6 @@
 #!/bin/bash -e
 
-VERSION=2.15.0
+VERSION=2.17.1
 
 tar xjf $CBS_ARCHIVES/fontconfig-$VERSION.tar.xz
 cd fontconfig-$VERSION
