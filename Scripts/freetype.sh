@@ -1,6 +1,6 @@
 #!/bin/bash -e
 
-VERSION=2.13.2
+VERSION=2.14.1
 
 tar xJf $CBS_ARCHIVES/freetype-$VERSION.tar.xz
 cd freetype-$VERSION
