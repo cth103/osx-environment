@@ -47,7 +47,7 @@ dl glib-2.82.5.tar.xz
 dl libsigc++-3.6.0.tar.xz
 dl pixman-0.32.2.tar.gz
 dl libxml++-4.0.3.tar.xz
-dl pangomm-2.50.2.tar.xz
+dl pangomm-2.56.1.tar.xz
 dl libvorbis-1.3.7.tar.xz
 dl pkg-config-0.29.2.tar.gz
 dl openssl-3.6.0.tar.gz

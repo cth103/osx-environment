@@ -1,7 +1,7 @@
 #!/bin/bash -e
 set -e
 
-VERSION=2.50.2
+VERSION=2.56.1
 
 tar xJf $CBS_ARCHIVES/pangomm-$VERSION.tar.xz
 cd pangomm-$VERSION
