@@ -1,6 +1,6 @@
 #!/bin/bash -e
 
-VERSION=4.0.3
+VERSION=4.4.0
 
 tar xJf $CBS_ARCHIVES/libxml++-$VERSION.tar.xz
 cd libxml++-$VERSION
