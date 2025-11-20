@@ -1,6 +1,6 @@
 #!/bin/bash -e
 
-VERSION=2.12.3
+VERSION=2.15.1
 
 tar xzf $CBS_ARCHIVES/libxml2-$VERSION.tar.xz
 cd libxml2-$VERSION
