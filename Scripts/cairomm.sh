@@ -1,7 +1,7 @@
 #!/bin/bash -e
 set -e
 
-VERSION=1.18.0
+VERSION=1.19.0
 
 tar xJf $CBS_ARCHIVES/cairomm-$VERSION.tar.xz
 cd cairomm-$VERSION
