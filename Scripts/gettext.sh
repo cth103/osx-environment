@@ -1,6 +1,6 @@
 #!/bin/bash -e
 
-VERSION=0.22.4
+VERSION=0.26
 
 tar xzf $CBS_ARCHIVES/gettext-$VERSION.tar.gz
 cd gettext-$VERSION
