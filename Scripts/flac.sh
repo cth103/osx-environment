@@ -2,7 +2,7 @@
 
 set -e
 
-VERSION=1.4.3
+VERSION=1.5.0
 
 tar xJf $CBS_ARCHIVES/flac-$VERSION.tar.xz
 cd flac-$VERSION
