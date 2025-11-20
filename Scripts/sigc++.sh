@@ -1,6 +1,6 @@
 #!/bin/bash -e
 
-VERSION=3.6.0
+VERSION=3.8.0
 
 tar xJf $CBS_ARCHIVES/libsigc++-$VERSION.tar.xz
 cd libsigc++-$VERSION
