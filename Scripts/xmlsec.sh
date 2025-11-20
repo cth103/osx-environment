@@ -1,6 +1,6 @@
 #!/bin/bash -e
 
-VERSION=1.3.3
+VERSION=1.3.9
 
 tar xzf $CBS_ARCHIVES/xmlsec1-$VERSION.tar.gz
 cd xmlsec1-$VERSION
