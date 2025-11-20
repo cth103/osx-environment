@@ -1,7 +1,7 @@
 #!/bin/bash -e
 set -e
 
-VERSION=2.68.2
+VERSION=2.82.0
 
 tar xJf $CBS_ARCHIVES/glibmm-$VERSION.tar.xz
 cd glibmm-$VERSION
