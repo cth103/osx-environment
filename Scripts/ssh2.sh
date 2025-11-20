@@ -1,6 +1,6 @@
 #!/bin/bash -e
 
-VERSION=1.11.0
+VERSION=1.11.1
 
 tar xJf $CBS_ARCHIVES/libssh2-${VERSION}.tar.xz
 cd libssh2-${VERSION}
