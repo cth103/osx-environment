@@ -1,6 +1,6 @@
 #!/bin/bash -e
 
-VERSION=1.1.39
+VERSION=1.1.43
 
 tar xzf $CBS_ARCHIVES/libxslt-$VERSION.tar.xz
 cd libxslt-$VERSION
