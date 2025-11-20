@@ -1,6 +1,6 @@
 #!/bin/bash -e
 
-VERSION=7.0.0
+VERSION=8.1.0
 
 tar xzf $CBS_ARCHIVES/fast_float-$VERSION.tar.gz
 cd fast_float-$VERSION
