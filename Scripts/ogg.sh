@@ -1,7 +1,7 @@
 #!/bin/bash -e
 set -e
 
-VERSION=1.3.5
+VERSION=1.3.6
 
 tar xzf $CBS_ARCHIVES/libogg-$VERSION.tar.xz
 cd libogg-$VERSION
