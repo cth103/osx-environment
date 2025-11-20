@@ -54,7 +54,7 @@ dl openssl-3.6.0.tar.gz
 dl icu4c-74_1-src.tgz
 dl nettle-3.10.2.tar.gz
 dl libsamplerate-0.2.2.tar.xz
-dl xerces-c-3.2.5.tar.xz
+dl xerces-c-3.3.0.tar.xz
 dl nanomsg-1.1.5.tar.gz
 dl ninja-mac.zip
 dl zlib-1.3.1.tar.xz

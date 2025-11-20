@@ -1,7 +1,7 @@
 #!/bin/bash -e
 set -e
 
-VERSION=3.2.5
+VERSION=3.3.0
 
 tar xJf $CBS_ARCHIVES/xerces-c-$VERSION.tar.xz
 cd xerces-c-$VERSION
