@@ -1,6 +1,6 @@
 #!/bin/bash -e
 
-VERSION=3.9.1
+VERSION=3.10.2
 
 if [ "$CBS_CLANG_ARCH" == "arm64" ]; then
   assembler="--disable-assembler"
