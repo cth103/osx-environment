@@ -2,7 +2,7 @@
 
 set -e
 
-VERSION=74_1
+VERSION=78.1
 
 if [[ "$CBS_CLANG_ARCH" == "arm64" && "$CBS_BUILD_ARCH" == "x86_64" ]]; then
     cross_build="--with-cross-build=$CBS_BASE/Build/x86_64/10.10/icu/source"
@@ -10,7 +10,7 @@ elif [[ "$CBS_CLANG_ARCH" == "x86_64" && "$CBS_BUILD_ARCH" == "arm" ]]; then
     cross_build="--with-cross-build=$CBS_BASE/Build/arm64/11.0/icu/source"
 fi
 
-tar xJf $CBS_ARCHIVES/icu4c-$VERSION-src.tgz
+tar xJf $CBS_ARCHIVES/icu4c-$VERSION-sources.tgz
 cd icu/source
 
 export LDFLAGS="$CBS_OSX_FLAGS -headerpad_max_install_names" \
