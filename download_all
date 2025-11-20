@@ -19,7 +19,7 @@ cd Archives
 
 dl libsndfile-1.2.2.tar.xz
 dl libzip-1.11.4.tar.xz
-dl curl-8.5.0.tar.xz
+dl curl-8.17.0.tar.xz
 dl glibmm-2.68.2.tar.xz
 dl boost_1_74_0.tar.bz2
 dl boost_1_89_0.tar.bz2
