@@ -43,7 +43,7 @@ dl libxml2-2.15.1.tar.xz
 dl libxslt-1.1.43.tar.xz
 dl ImageMagick-7.0.10-31.tar.xz
 dl xmlsec1-1.3.9.tar.gz
-dl glib-2.66.4.tar.xz
+dl glib-2.82.5.tar.xz
 dl libsigc++-3.6.0.tar.xz
 dl pixman-0.32.2.tar.gz
 dl libxml++-4.0.3.tar.xz
