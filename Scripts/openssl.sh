@@ -1,7 +1,7 @@
 #!/bin/bash -e
 set -e
 
-VERSION=3.2.0
+VERSION=3.6.0
 
 tar xzf $CBS_ARCHIVES/openssl-$VERSION.tar.gz
 cd openssl-$VERSION
