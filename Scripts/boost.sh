@@ -4,7 +4,7 @@ if [ "$CBS_MACOSX_DEPLOYMENT" == "10.8" ]; then
 	# 1.84.0 causes DoM to crash on Mavericks (10.9): see #3018
 	VERSION=1_74_0
 else
-	VERSION=1_84_0
+	VERSION=1_89_0
 fi
 
 tar xjf $CBS_ARCHIVES/boost_$VERSION.tar.bz2

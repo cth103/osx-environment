@@ -22,7 +22,7 @@ dl libzip-1.11.4.tar.xz
 dl curl-8.5.0.tar.xz
 dl glibmm-2.68.2.tar.xz
 dl boost_1_74_0.tar.bz2
-dl boost_1_84_0.tar.bz2
+dl boost_1_89_0.tar.bz2
 dl cairo-1.16.0.tar.xz
 dl cairomm-1.18.0.tar.xz
 dl expat-2.7.3.tar.xz
