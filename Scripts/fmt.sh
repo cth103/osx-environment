@@ -1,6 +1,6 @@
 #!/bin/bash -e
 
-VERSION=11.0.2
+VERSION=12.1.0
 
 tar xzf $CBS_ARCHIVES/fmt-$VERSION.tar.gz
 cd fmt-$VERSION
