@@ -2,7 +2,7 @@
 
 VERSION=2.17.1
 
-tar xjf $CBS_ARCHIVES/fontconfig-$VERSION.tar.xz
+tar xJf $CBS_ARCHIVES/fontconfig-$VERSION.tar.xz
 cd fontconfig-$VERSION
 PATH=$PATH:$CBS_BUILD_BIN CC=$CBS_CC CFLAGS="$CBS_OSX_FLAGS -O2 -I$CBS_ROOT/include -L$CBS_ROOT/lib" \
   LDFLAGS="$CBS_OSX_FLAGS" \
