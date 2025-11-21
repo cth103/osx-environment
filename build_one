@@ -91,6 +91,7 @@ cpu = 'arm'
 endian = 'little'
 [binaries]
 pkgconfig = 'pkg-config'
+objc = 'clang'
 EOF
       export CBS_CROSS_FILE="--cross-file $CBS_BUILD/cross_file.txt"
     elif [[ "$CBS_CLANG_ARCH" == "x86_64" && "$CBS_BUILD_ARCH" == "arm" ]]; then
@@ -102,6 +103,7 @@ cpu = 'x86_64'
 endian = 'little'
 [binaries]
 pkgconfig = 'pkg-config'
+objc = 'clang'
 EOF
       export CBS_CROSS_FILE="--cross-file $CBS_BUILD/cross_file.txt"
     else
