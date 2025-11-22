@@ -2,6 +2,8 @@
 
 VERSION=1.1.43
 
+set -e
+
 tar xzf $CBS_ARCHIVES/libxslt-$VERSION.tar.xz
 cd libxslt-$VERSION
 CFLAGS="-I$CBS_ROOT/include $CBS_OSX_FLAGS" LDFLAGS="$CBS_OSX_FLAGS" \
