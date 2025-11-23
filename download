@@ -3,13 +3,16 @@ set -e
 
 source ./config.sh
 CURL="$CBS_CURL -L -O -f"
+package=$1
 
 dl() {
   set +e
-  $CURL https://dcpomatic.com/deps/osx/$1
-  if [ "$?" != "0" ]; then
-    echo "Failed to download $1 from dcpomatic.com"
-    exit 1
+  if [[ "$1" == $package* ]] || [[ "$package" == "" ]]; then
+    $CURL https://dcpomatic.com/deps/osx/$1
+    if [ "$?" != "0" ]; then
+      echo "Failed to download $1 from dcpomatic.com"
+      exit 1
+    fi
   fi
   set -e
 }
