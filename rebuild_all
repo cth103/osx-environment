@@ -2,6 +2,13 @@
 
 export CBS_BASE=$(cd $(dirname "$0"); pwd)
 
+if [ -e $CBS_BASE/config.sh ]; then
+  . $CBS_BASE/config.sh
+else
+  echo "config.sh not found."
+  exit 1
+fi
+
 keep_going=0
 if [ "$1" == "-k" ]; then
   keep_going=1
@@ -20,11 +27,21 @@ $CBS_BASE/clean
 
 export CBS_ARCHIVES=$CBS_BASE/Archives
 
-./build_one pkg-config x86_64-10.10
-./build_one pkg-config x86_64-10.8
+if [[ "$CBS_BUILD_ARCH" == "arm" ]]; then
+  ./build_one pkg-config arm64
+else
+  ./build_one pkg-config x86_64-10.10
+  ./build_one pkg-config x86_64-10.8
+fi
+
+rm -f ninja
 unzip $CBS_ARCHIVES/ninja-mac.zip
-cp ninja x86_64/10.10/bin
-mv ninja x86_64/10.8/bin
+
+for v in $CBS_BASE/Variants/*; do
+  source $v
+  cp ninja $CBS_CLANG_ARCH/$CBS_MACOSX_DEPLOYMENT/bin
+done
+
 tar xzf $CBS_ARCHIVES/meson-1.9.1.tar.gz
 
 # Packages in dependency order
