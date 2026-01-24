@@ -53,7 +53,7 @@ builds="$builds boost sndfile libtool openssl ssh ssh2 curl xmlsec x264"
 builds="$builds ffi gettext glib sigc++ glibmm xml++ wxwidgets"
 builds="$builds pixman cairo cairomm harfbuzz pango pangomm"
 builds="$builds icu nettle samplerate xerces nanomsg dav1d"
-builds="$builds fmt fast_float haru"
+builds="$builds fmt fast_float haru nlohmann"
 
 echo "Building: $builds"
 
