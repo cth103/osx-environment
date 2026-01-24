@@ -68,7 +68,7 @@ for v in $variants; do
     export MACOSX_DEPLOYMENT_TARGET=$CBS_MACOSX_DEPLOYMENT
     export CBS_MACOSX_SDK=$CBS_MACOSX_SDK_PREFIX/MacOSX${CBS_MACOSX_SDK_VERSION}.sdk
 
-    export CBS_OSX_FLAGS="-arch $CBS_CLANG_ARCH -isysroot $CBS_MACOSX_SDK"
+    export CBS_OSX_FLAGS="-arch $CBS_CLANG_ARCH -isysroot $CBS_MACOSX_SDK $CBS_EXTRA_OSX_FLAGS"
     export CBS_BUILD_TRIPLE=$CBS_BUILD_ARCH-apple-darwin
     export CBS_HOST_TRIPLE=$CBS_CONFIGURE_ARCH-apple-darwin
     export MESON=$CBS_BASE/meson-1.9.1/meson.py
