@@ -1,6 +1,6 @@
 #!/bin/bash -e
 
-VERSION=3.4.4
+VERSION=3.5.2
 
 tar xzf $CBS_ARCHIVES/libffi-$VERSION.tar.gz
 cd libffi-$VERSION
