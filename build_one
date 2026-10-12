@@ -61,7 +61,46 @@ for v in x86_64-10.10 x86_64-10.8 arm64; do
     export MESON=$CBS_BASE/meson-1.3.1/meson.py
     mkdir -p $CBS_ROOT $CBS_BUILD $CBS_BASE/Log/$CBS_CLANG_ARCH/$CBS_MACOSX_DEPLOYMENT
 
+    # host:  what we are building for
+    # build: what we are building on
+    #
+    # CBS_CLANG_ARCH:       arm64,x86_64 host  architecture
+    # CBS_CONFIGURE_ARCH:   arm  ,x86_64 host  architecture
+    # CBS_BUILD_ARCH:       arm  ,x86_64 build architecture
+    # CBS_BUILD_TRIPLE:     arm-apple-darwin,x86_64-apple-darwin for build
+    # CBS_CONFIGURE_TRIPLE: arm-apple-darwin,x86_64-apple-darwin for host
+    # CBS_MACOS_DEPLOYMENT: 11.0,10.10,10.8 (from Variant file)
+
     cd $CBS_BUILD
+
+    if [[ "$CBS_CLANG_ARCH" == "arm64" && "$CBS_BUILD_ARCH" == "x86_64" ]]; then
+      cat > cross_file.txt <<EOF
+[host_machine]
+system = 'darwin'
+cpu_family = 'aarch64'
+cpu = 'arm'
+endian = 'little'
+[binaries]
+pkgconfig = 'pkg-config'
+objc = 'clang'
+EOF
+      export CBS_CROSS_FILE="--cross-file $CBS_BUILD/cross_file.txt"
+    elif [[ "$CBS_CLANG_ARCH" == "x86_64" && "$CBS_BUILD_ARCH" == "arm" ]]; then
+      cat > cross_file.txt <<EOF
+[host_machine]
+system = 'darwin'
+cpu_family = 'x86_64'
+cpu = 'x86_64'
+endian = 'little'
+[binaries]
+pkgconfig = 'pkg-config'
+objc = 'clang'
+EOF
+      export CBS_CROSS_FILE="--cross-file $CBS_BUILD/cross_file.txt"
+    else
+      export CBS_CROSS_FILE=""
+    fi
+
     echo -n "    $PACKAGE for $CBS_VARIANT... "
     bash $CBS_BASE/Scripts/$PACKAGE.sh > $CBS_BASE/Log/$CBS_CLANG_ARCH/$CBS_MACOSX_DEPLOYMENT/$PACKAGE.log 2>&1
     if [ "$?" != "0" ]; then
