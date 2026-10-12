@@ -58,7 +58,7 @@ for v in x86_64-10.10 x86_64-10.8 arm64; do
     export CBS_OSX_FLAGS="-arch $CBS_CLANG_ARCH -isysroot $CBS_MACOSX_SDK -stdlib=libc++"
     export CBS_BUILD_TRIPLE=x86_64-apple-darwin
     export CBS_HOST_TRIPLE=$CBS_CONFIGURE_ARCH-apple-darwin
-    export MESON=$CBS_BASE/meson-1.3.1/meson.py
+    export MESON=$CBS_BASE/meson-1.9.1/meson.py
     mkdir -p $CBS_ROOT $CBS_BUILD $CBS_BASE/Log/$CBS_CLANG_ARCH/$CBS_MACOSX_DEPLOYMENT
 
     # host:  what we are building for
