@@ -11,7 +11,7 @@ if [ "$CBS_MACOSX_DEPLOYMENT" == "10.8" ]; then
   extra_cppflags="$CBS_OSX_FLAGS"
   extra_ldflags="$CBS_OSX_FLAGS"
 else
-  VERSION=3.2.8
+  VERSION=3.2.12
   tar xjf $CBS_ARCHIVES/wxWidgets-$VERSION.tar.bz2
   cd wxWidgets-$VERSION
   patch -p0 < $CBS_PATCHES/wxwidgets-host-suffix.patch
