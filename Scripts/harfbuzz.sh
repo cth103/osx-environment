@@ -1,7 +1,7 @@
 #!/bin/bash -e
 set -e
 
-VERSION=8.3.0
+VERSION=12.2.0
 
 tar xJf $CBS_ARCHIVES/harfbuzz-$VERSION.tar.xz
 cd harfbuzz-$VERSION
