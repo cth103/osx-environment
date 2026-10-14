@@ -36,13 +36,9 @@ export PATH=$(echo $PATH | sed -e "s@/opt/homebrew/bin:@@")
 
 errors=0
 
-# Some packages (e.g. glib with glib-genmarshal) require native tools
-# (that they build) as part of the build process, so we need to build
-# the build host's version first.
-if [[ "$CBS_BUILD_ARCH" == "aarch64" ]]; then
-    variants="arm64 x86_64-11.0"
-else
-    variants="x86_64-10.10 x86_64-10.8 arm64"
+variants=$VARIANT
+if [[ "$variants" == "" ]]; then
+    variants=$CBS_VARIANTS
 fi
 
 for v in $variants; do
