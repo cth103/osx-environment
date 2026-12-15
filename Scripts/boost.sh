@@ -21,4 +21,4 @@ fi
   toolset=clang-darwin $b2_flags \
   cflags="$CBS_OSX_FLAGS" \
   cxxflags="-std=c++14 $CBS_OSX_FLAGS" \
-  linkflags="$CBS_OSX_FLAGS"
+  linkflags="$CBS_OSX_FLAGS -Wl,-headerpad_max_install_names"
